@@ -1,5 +1,6 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden.
-const VERSION='vfr-2026-12-30-12';
+// cache:'reload' holt die Dateien frisch vom Server. Sonst landen bis zu 10 Minuten alte Dateien aus dem Browserspeicher in der neuen Version.
+const VERSION='vfr-2026-12-30-13';
 const FILES=[
  "./",
  "manifest.webmanifest",
@@ -44,6 +45,6 @@ const FILES=[
  "tiles/2_0_0.webp",
  "tiles/2_1_0.webp"
 ];
-self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vfr-')&&x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
