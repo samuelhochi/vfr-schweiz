@@ -1,12 +1,12 @@
 # Stand am 30.12.2026, nach dem Umbau der Bedienung
 
-Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Unter Windows (Edge) wurde nur die Vorversion gestartet, auch offline. Nicht geprüft auf iPhone oder in Safari. Kein Fluglehrer hat etwas davon beurteilt. Nichts ist online gestellt, es gibt noch kein GitHub-Repository.
+Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Unter Windows (Edge) wurde nur die Vorversion gestartet, auch offline. Nicht geprüft auf iPhone oder in Safari. Kein Fluglehrer hat etwas davon beurteilt. Online seit 30.12.2026: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
 ## Gebaut und geprüft
 
 | Funktion | Wie geprüft |
 |---|---|
-| Bedienung mit Karte im Zentrum, fünf Tabs, Unterseiten, Warnungen auf der Karte, Karte antippen | Browsertest (37 Prüfungen) und Sichtkontrolle, Desktop und 402 px |
+| Bedienung mit Karte im Zentrum, sechs Tabs, Unterseiten, Warnungen auf der Karte, Karte antippen | Browsertest und Sichtkontrolle, Desktop und 402 px |
 | Luftfahrtkarte, Zoom, Verschieben, Route und Flughöhe auf der Karte | Browsertest und Sichtkontrolle |
 | Ein oder mehrere Ziele, Zwischenpunkte (Ortssuche, Tippen), Rückgängig | Browsertest |
 | Automatische Planung um Gelände und Lufträume | 10 Ziele ab LSZK oder LSPV gerechnet. 8 mit höchstens 9500 ft gefunden, Samedan und Locarno erst höher |
@@ -20,6 +20,8 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | Routen benennen, kopieren, als Datei sichern und laden | Browsertest, auch mit beschädigter Datei |
 | Checkliste je Route, beginnt nach Änderungen neu. Übersicht der Daten auf dem Gerät | Browsertest |
 | Flugansicht ohne eigene Position | Browsertest und Sichtkontrolle |
+| Logbuch: echt und Simulator getrennt, Rundflug, Route übernehmen, Sicherung, Zusammenführen, CSV | Browsertest |
+| Stempeluhr mit Aufteilung der Gesamtzeit, übersteht Neustart, vergessenes Beenden | Browsertest mit zurückdatierten Zeitpunkten |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 

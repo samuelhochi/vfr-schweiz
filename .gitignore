@@ -8,3 +8,5 @@ shv*.json
 *.pdf
 # Persönlicher Auftrag, nur lokal
 MASTER-PROMPT.md
+# Private Logbuch-Sicherungen
+VFR-Logbuch*

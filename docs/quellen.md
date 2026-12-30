@@ -44,3 +44,8 @@ Daten von BAZL und swisstopo sind mit Quellenangabe frei nutzbar.
 - **VAC und AD INFO von skyguide:** nie ins Repository, in den Build oder auf einen Server. Siehe `anflugkarten.md`.
 - **swissfields.ch:** nur verlinken, nicht systematisch auslesen.
 - Betreiberkarten von LSZK, LSPV, LSZN und Locarno sind veraltet oder vermutlich veraltet. Nur mit Warnung verlinken.
+
+## Flugzeit im Logbuch (gelesen am 30.12.2026)
+
+- Flugzeit nach FCL.010: vom ersten Bewegen des Flugzeugs zum Start bis zum endgültigen Stillstand nach dem Flug. Quelle: EASA Easy Access Rules Aircrew, Verordnung (EU) Nr. 1178/2011. Gelesen über eine automatische Zusammenfassung, nicht im Wortlaut geprüft.
+- FCL.050 verlangt eine zuverlässige Aufzeichnung aller Flüge in der von der Behörde festgelegten Form. Ob dieses Logbuch dafür genügt, ist nicht geprüft.
