@@ -81,3 +81,5 @@ nav{width:auto;flex-direction:row;gap:0;background:#fff;border-top:1px solid var
 #grab{display:block;flex:none;height:22px;min-height:22px;border:0;background:none;touch-action:none}#grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;margin:auto;background:#c9c5c5}#ph{padding:0 8px 4px 18px}#sb{padding-bottom:20px}
 #rbar,#start{width:100%}#prof{height:180px;border:0;margin:0 -10px}#fd{grid-template-columns:repeat(2,1fr)}
 .leaflet-control-zoom{display:none}body:not([data-page=""]) .leaflet-bottom{bottom:16px}}
+
+.stop .af{width:auto;max-width:100%;min-height:32px;display:block;text-align:left;font-size:inherit;font-weight:600;line-height:1.25;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
