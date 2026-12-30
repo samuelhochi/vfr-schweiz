@@ -52,23 +52,45 @@ try:
     go('N');ok('Favorit bleibt nach Ändern und Neustart',g.locator('.star[aria-pressed=true]').count()==1 and g.get_attribute('#routes .star >> nth=0','aria-pressed')=='true');g.click('#tchip');g.click('[data-c=end]');ok('Aufteilung nach Tippen',[g.input_value(f'[data-z={k}]') for k in('plan','out','deb')]==['30','15','15'] and g.input_value('[name=min]')=='60' and 'Alles zugeteilt' in T('#lzr'))
     g.check('[name=m][value=real]');g.fill('[name=reg]','HB-TDC');g.fill('[name=type]','C172');g.fill('[data-z=fuel]','10');save();ok('zu viel verteilt abgelehnt','10 Minuten länger' in T('#lerr'));g.fill('[data-z=plan]','15');ok('Rest sichtbar','5 Minuten noch nicht' in T('#lzr'));save();ok('Gesamtzeit getrennt von Flugzeit','Gesamtaufwand 2:00' in T('#lsum') and '1:42' in T('#lsum') and not g.is_visible('#tchip'))
     g.click('#lclk');g.click('[data-c=go]');g.click('[data-ph=fly]');g.evaluate("()=>{const v=JSON.parse(localStorage.vfrT);v.m.forEach(x=>x.t-=20*36e5);localStorage.vfrT=JSON.stringify(v)}");g.click('[data-c=end]');ok('vergessenes Beenden',g.input_value('[name=ze]')=='' and '16 Stunden' in T('#lerr'));go('G');g.click('#lclk');g.click('[data-c=del]');g.click('[data-c=del]')
-    go('G');g.click('.mi[data-go=U]')
+    go('G');g.click('#secG [data-go=U]')
     with g.expect_download() as d:g.click('#lexp')
-    L=W+'/l.json';d.value.save_as(L);g.wait_for_timeout(200)
+    L=W+'/l.zip';d.value.save_as(L);import zipfile,json;ok('ZIP ist gültig',zipfile.ZipFile(L).testzip() is None and json.loads(zipfile.ZipFile(L).read('vfr-daten.json'))['format']=='vfr-daten');g.wait_for_timeout(200)
+    g.evaluate("document.querySelector('#lcsv').closest('details').open=true")
     with g.expect_download() as d:g.click('#lcsv')
     d.value.save_as(W+'/l.csv');ok('Tabelle für Excel',open(W+'/l.csv',encoding='utf-8-sig').read().count('\n')==4)
-    go('G');g.click('#llist .lg');g.click('#ldel');g.click('#ldel');ok('gelöscht',g.locator('#llist .lg').count()==2);g.click('.mi[data-go=U]');g.set_input_files('#limp',L);g.wait_for_timeout(200);ok('alte Sicherung holt Gelöschtes nicht zurück','schon vorhanden' in T('#lmsg'))
-    g.evaluate("localStorage.removeItem('vfrL')");g.set_input_files('#limp',L);g.wait_for_timeout(200);ok('auf neuem Gerät geladen','4 Einträge' in T('#lmsg'));g.set_input_files('#limp',W+'/b.json');g.wait_for_timeout(200);ok('falsche Sicherung abgelehnt','keine Logbuch' in T('#lmsg') and g.evaluate("JSON.parse(localStorage.vfrL).length")==4)
+    go('G');g.click('#llist .lg');g.click('#ldel');g.click('#ldel');ok('gelöscht',g.locator('#llist .lg').count()==2);g.click('#secG [data-go=U]');g.set_input_files('#limp',L);g.wait_for_timeout(200);ok('alte Sicherung holt Gelöschtes nicht zurück','schon vorhanden' in T('#lmsg'))
+    g.evaluate("localStorage.removeItem('vfrL')");g.set_input_files('#limp',L);g.wait_for_timeout(200);ok('Vorschau vor dem Laden','4 neue Flüge' in T('#lmsg') and g.evaluate("!localStorage.vfrL"));g.click('[data-x=ok]');ok('auf neuem Gerät geladen',g.evaluate("JSON.parse(localStorage.vfrL).length")==4);g.click('[data-x=undo]');ok('Laden rückgängig',g.evaluate("!localStorage.vfrL"));g.set_input_files('#limp',L);g.wait_for_timeout(200);g.click('[data-x=ok]');g.set_input_files('#limp',W+'/b.json');g.wait_for_timeout(200);ok('falsche Sicherung abgelehnt','beschädigt' in T('#lmsg') and g.evaluate("JSON.parse(localStorage.vfrL).length")==4)
     # Simulatorflüge aus einer Importdatei, erfundene Daten
     import json;SE=[{'id':f'msfstest{i:03}','u':1700000000000,'m':'sim','d':f'2025-0{1+i//10}-{10+i%10}','type':'Testflugzeug','from':'LSZK','to':'LSZK','t1':'10:00','t2':'10:01','min':1,'sec':80,'ldg':2,'st':0,'ldn':1,'nm2':1,'nsec':40} for i in range(30)]
     dop=dict(SE[0],id='anderekennung');imp2=lambda n,L:(open(W+n,'w').write(json.dumps({'format':'vfr-logbuch','version':1,'entries':L})),g.set_input_files('#limp',W+n),g.wait_for_timeout(250))
-    imp2('/s.json',SE+[dop]);ok('Simulatorflüge geladen, Doppelter erkannt','30 Einträge übernommen, 1 waren schon' in T('#lmsg'));imp2('/s.json',SE+[dop]);ok('zweites Laden verdoppelt nichts','schon vorhanden' in T('#lmsg') and 'übernommen' not in T('#lmsg'))
+    imp2('/s.json',SE+[dop]);ok('Simulatorflüge geladen, Doppelter erkannt','30 neue Flüge' in T('#lmsg') and '1 Flug war schon' in T('#lmsg'));g.click('[data-x=ok]');imp2('/s.json',SE+[dop]);ok('zweites Laden verdoppelt nichts','Alles war schon vorhanden' in T('#lmsg'))
     go('G');g.check('[name=lm][value=sim]');ok('Sekunden genau summiert','1:40' in T('#lsum') and 'nachts 0:20' in T('#lsum'));g.fill('#lq','testflug 2025-01');ok('Logbuch durchsuchen',g.locator('#llist .lg').count()==10 and '0:13' in T('#lsum'));g.fill('#lq','')
     g.click('#lfb');g.select_option('[data-q=type]','Testflugzeug');g.fill('[data-q=from]','2025-02-01');g.fill('[data-q=to]','2025-02-28');g.keyboard.press('Tab');ok('Filter zählt Treffer','10 Flüge' in T('#lsh'));g.click('#lsh');ok('Filter gilt für Liste und Summen',g.locator('#llist .lg').count()==10 and '0:13' in T('#lsum') and '10 von 31' in T('#lfc'))
     g.click('[data-qx=type]');g.click('[data-qx=from]');ok('Filter einzeln entfernen',g.locator('#lfc .chip').count()==1);g.click('[data-qx=to]')
     g.click('#lfb');g.select_option('#lso','tl');g.click('#lsh');ok('nach Flugzeit sortiert','1:00' in T('#llist .lg >> nth=0') and g.locator('#llist h2').count()==0)
     g.click('#lfb');g.select_option('[data-q=dn]','d');g.select_option('[data-q=du]','a');g.click('#lsh');ok('keine Treffer verständlich','Kein Flug passt' in T('#llist'));g.click('#lfb');g.click('#lres');g.click('#lsh');ok('zurückgesetzt',g.locator('#llist .lg').count()==31)
     g.click('#llist .lg >> nth=1');ok('importierter Flug lässt sich öffnen',g.input_value('[name=nm2]')=='1');g.fill('[name=note]','x');save();ok('Bearbeiten behält die genaue Zeit','1:40' in T('#lsum'))
+    # Abgleich zwischen zwei Geräten: g = PC, k2 = Handy
+    k2=b.new_context(viewport={'width':402,'height':874},accept_downloads=True,service_workers='block').new_page();k2.set_default_timeout(10000);k2.on('pageerror',lambda e:E.append(str(e)));k2.goto('http://localhost:8130');k2.wait_for_selector('#chips .chip')
+    def senden(p,n):
+        p.evaluate("document.querySelector('#secM [data-go=U]').click()")
+        with p.expect_download() as d:p.click('#lexp')
+        d.value.save_as(W+n);return W+n
+    def laden(p,f):
+        p.evaluate("document.querySelector('#secM [data-go=U]').click()");p.set_input_files('#limp',f);p.wait_for_timeout(300);x=p.text_content('#lmsg')
+        if p.locator('[data-x=ok]').count():p.click('[data-x=ok]')
+        return x
+    st="()=>{const r=JSON.parse(localStorage.vfr1).routes;return JSON.stringify([JSON.parse(localStorage.vfrL||'[]').map(x=>[x.id,x.note||'',x.del||0]).sort(),[...new Set(Object.values(r).map(x=>JSON.stringify([x.n,x.a,!!x.fav])))].sort(),Object.entries(JSON.parse(localStorage.vfrP||'{}')).map(([k,v])=>[k,Object.entries(v).sort()])])}"
+    laden(k2,senden(g,'/a.zip'));ok('Handy hat alles vom PC',k2.evaluate(st)==g.evaluate(st) and '100' in k2.evaluate(st))
+    ok('nochmals laden ändert nichts','Alles war schon vorhanden' in laden(k2,W+'/a.zip'))
+    k2.evaluate("document.querySelector('#secM [data-go=N]').click()");k2.fill('#rn','Handyname');k2.keyboard.press('Tab');go('N');n0=g.locator('#routes .rt').count();g.click('#routes .rt >> nth=-1 >> [data-r]');weg=g.input_value('#rn');g.click('#del');go('G');g.click('#llist .lg >> nth=0');g.click('#ldel');g.click('#ldel')
+    laden(g,senden(k2,'/h.zip'));ok('Gelöschtes bleibt gelöscht, Name übernommen',(weg not in T('#routes') or g.locator('#routes .rt').count()==n0-1) and 'Handyname' in T('#routes'))
+    laden(k2,senden(g,'/a2.zip'));ok('beide Geräte gleich',k2.evaluate(st)==g.evaluate(st))
+    with zipfile.ZipFile(W+'/def.zip','w',zipfile.ZIP_DEFLATED) as z:z.writestr('Ordner/vfr-daten.json',zipfile.ZipFile(W+'/a2.zip').read('vfr-daten.json'))
+    ok('neu gepackte ZIP lesbar','Alles war schon vorhanden' in laden(k2,W+'/def.zip'));x=bytearray(open(W+'/a2.zip','rb').read());x[200]^=1;open(W+'/kap.zip','wb').write(x);ok('kaputte ZIP abgelehnt','beschädigt' in laden(k2,W+'/kap.zip'))
+    k2.evaluate("navigator.canShare=()=>false")
+    with k2.expect_download():k2.click('#xsend')
+    ok('Ersatzweg E-Mail',k2.locator('#lmsg a[href^="mailto:"]').count()==1);k2.context.close()
     g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(1500);s.kill();s.wait()
     g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('#chips .chip',timeout=20000);ok('offline gestartet','NM' in T('#sum'));ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Karte antippen führt weiter',g.locator('.stop').count()>2 or g.is_visible('#secX'))
     zu=[]

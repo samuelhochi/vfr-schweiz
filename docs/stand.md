@@ -22,6 +22,7 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | Flugansicht ohne eigene Position | Browsertest und Sichtkontrolle |
 | Logbuch: echt und Simulator getrennt, Rundflug, Route übernehmen, Sicherung, Zusammenführen ohne Doppelte, Suche, Sortieren, Filter, Nachtzeit, CSV | Browsertest |
 | Stempeluhr mit Aufteilung der Gesamtzeit, übersteht Neustart, vergessenes Beenden | Browsertest mit zurückdatierten Zeitpunkten |
+| Abgleich Handy und PC: ZIP oder JSON, Vorschau, Zusammenführen, Rückgängig | Browsertest mit zwei getrennten Profilen. Teilen-Menü auf dem iPhone nie ausgeführt |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 
