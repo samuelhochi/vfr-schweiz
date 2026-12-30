@@ -28,6 +28,7 @@ Abgerufen am 30.12.2026. Vor Version 1.0 jede Quelle neu prüfen.
 | Daten | Quelle | Stand |
 |---|---|---|
 | Luftfahrtkarte ICAO 1:500'000 | [BAZL/swisstopo](https://data.geo.admin.ch/ch.bazl.luftfahrtkarten-icao/luftfahrtkarten-icao/luftfahrtkarten-icao_total_50_2056.tif) | 19.03.2026 |
+| Platzhöhen | von Hand aus der Luftfahrtkarte ICAO abgelesen, `tools/platzhoehen.json` (58 Plätze, Feld `c`). Weicht das BAZL-Feld `elevation` um mehr als 3 ft ab, steht es im Feld `b`. Übrige Plätze: BAZL, auf Meter gerundet | 19.03.2026 |
 | Lufträume CTR, TMA, FIZ, Flugplätze | BAZL über api3.geo.admin.ch (`tools/fetch.py`) | 30.12.2026 |
 | Hindernisse | [BAZL](https://data.geo.admin.ch/ch.bazl.luftfahrthindernis/luftfahrthindernis/luftfahrthindernis_4326.kmz) | 30.12.2026 |
 | Gelände | [swissALTIRegio, 10 m](https://data.geo.admin.ch/ch.swisstopo.swissaltiregio/swissaltiregio/swissaltiregio_2056_5728.tif) | 28.05.2026 |

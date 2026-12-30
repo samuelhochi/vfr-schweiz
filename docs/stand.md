@@ -18,6 +18,7 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | Luftraumdatei des SHV laden (Sperr- und Gefahrengebiete) | Test mit der Datei vom 30.12.2026: 65 Gebiete gelesen, falsche Datei abgelehnt |
 | Flugzeugprofile (leer, Werte trägt der Besitzer ein), Mindest-Treibstoff mit 30 min Reserve | Browsertest |
 | Start mit leerer Karte, Route neu erstellen, öffnen, speichern, schliessen mit Nachfrage | Browsertest und Sichtkontrolle |
+| Eigene Höhen an Zwischenpunkten, feste Platzhöhen, Vorschlag bei zu wenig Abstand, zu steiler Steigflug, Routen aus älteren Versionen | Browsertest |
 | Routen benennen, kopieren, als Datei sichern und laden | Browsertest, auch mit beschädigter Datei |
 | Checkliste je Route, beginnt nach Änderungen neu. Übersicht der Daten auf dem Gerät | Browsertest |
 | Flugansicht ohne eigene Position | Browsertest und Sichtkontrolle |
@@ -52,7 +53,7 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 - **Hindernisse:** nur Schweiz, nur was das BAZL erfasst. Seile sind als gerade Linien auf der Höhe des höheren Endes gerechnet.
 - **Ausland:** Lufträume und Hindernisse fehlen. Solche Strecken gelten als nicht geprüft. Die Planung meidet das Ausland, verbietet es aber nicht.
 - **Start und Landung:** Die ersten 2 NM und letzten 1.5 NM sind vom Abstandswert ausgenommen. Kollisionen mit dem Gelände werden ab 0.5 NM gemeldet.
-- **Steigflug:** 500 ft/min und TAS 90 kt sind Annahmen, unabhängig von Höhe und Beladung. Reicht das nicht, verlangt die App, zuerst beim Platz zu steigen. Ob dort Platzrunde und Luftraum das zulassen, prüft sie nicht. Am Ziel bleibt die Flughöhe bis über den Platz stehen.
+- **Steigflug:** höchstens 10 % über Grund bei 70 kt und Windstille = 709 ft/min (Angabe des Piloten, kein Handbuchwert), Reiseflug 90 kt und Sinkrate 500 ft/min sind Annahmen. Unabhängig von Höhe, Wärme und Beladung. Die Prüfung meldet, wenn der Abstand mit 30 % weniger Steigleistung nicht reicht. Reicht das nicht, verlangt die App, zuerst beim Platz zu steigen. Ob dort Platzrunde und Luftraum das zulassen, prüft sie nicht. Gesunken wird möglichst spät vor dem nächsten Punkt. Reicht die Strecke zum Ziel nicht, zeigt die App, wie hoch du über dem Platz ankommst.
 - **Luftraum:** FL gilt als Hundert Fuss, ohne QNH. Die amtlichen Daten enthalten Grenzen, aber keine Klasse und keine Zeiten. Freigabepflichtig gelten vereinfacht alle CTR, TMA, CTA und AWY.
 - **Reiseflughöhe:** Die Planung achtet noch nicht auf die Halbkreisregel, die Prüfung meldet Abweichungen.
 - **Missweisung:** lineare Näherung für Januar 2027.

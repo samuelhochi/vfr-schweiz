@@ -1,5 +1,5 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden.
-const VERSION='vfr-2026-12-30-10';
+const VERSION='vfr-2026-12-30-11';
 const FILES=[
  "./",
  "manifest.webmanifest",

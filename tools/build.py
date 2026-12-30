@@ -20,11 +20,12 @@ def vec():
             p=f['properties'];g=shape(f['geometry']).simplify(20)
             polys=[g] if g.geom_type=='Polygon' else list(g.geoms)
             A.append(dict(n=p['name'],t=p['type'],lo=p.get('loli_value') or 0,lt=p.get('loli_type'),up=p.get('upli_value'),ut=p.get('upli_type'),r=[[[round(c[0]),round(c[1])] for c in r.coords] for q in polys for r in [q.exterior,*q.interiors]]))
-    K={'LSZK':1759,'LSPV':1335,'LSZN':1928}
+    K=json.load(open('tools/platzhoehen.json')) # von Hand aus der Luftfahrtkarte abgelesen, bei neuer Ausgabe prüfen
     F=[]
     for f in json.load(open('work/flugplaetze-heliports.all.json')):
         p=f['properties'];e=p.get('elevation')
-        F.append(dict(i=p['icao'],n=p['name'],e=round(p['arp_east']),o=round(p['arp_north']),ft=K.get(p['icao']) or (round(e/.3048) if e else None)))
+        m=round(e/.3048) if e else None;k=K.get(p['icao'])
+        F.append(dict(i=p['icao'],n=p['name'],e=round(p['arp_east']),o=round(p['arp_north']),ft=k or m,**({'c':1} if k else {}),**({'b':m} if k and m and abs(m-k)>3 else {})))
     F.sort(key=lambda f:f['i'])
     w=lambda n,L:open(S+'data/'+n,'w').write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in L)+'\n]')
     w('airspaces.json',A);w('airfields.json',F);print(set((a['lt'],a['ut']) for a in A),len(A))
