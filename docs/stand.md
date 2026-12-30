@@ -17,6 +17,7 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | PDF importieren, ablehnen falscher Dateien, öffnen | Browsertest mit einer Test-PDF, keine echte VAC |
 | Luftraumdatei des SHV laden (Sperr- und Gefahrengebiete) | Test mit der Datei vom 30.12.2026: 65 Gebiete gelesen, falsche Datei abgelehnt |
 | Flugzeugprofile (leer, Werte trägt der Besitzer ein), Mindest-Treibstoff mit 30 min Reserve | Browsertest |
+| Start mit leerer Karte, Route neu erstellen, öffnen, speichern, schliessen mit Nachfrage | Browsertest und Sichtkontrolle |
 | Routen benennen, kopieren, als Datei sichern und laden | Browsertest, auch mit beschädigter Datei |
 | Checkliste je Route, beginnt nach Änderungen neu. Übersicht der Daten auf dem Gerät | Browsertest |
 | Flugansicht ohne eigene Position | Browsertest und Sichtkontrolle |

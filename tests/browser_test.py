@@ -8,7 +8,7 @@ try:
   with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox']);c=b.new_context(viewport={'width':1360,'height':900},accept_downloads=True);g=c.new_page();g.set_default_timeout(10000);E=[];g.on('pageerror',lambda e:E.append(str(e)))
     T=g.text_content;go=lambda k:g.evaluate("k=>{if(document.body.dataset.page!==k){const t=document.querySelector(`[data-tab='${k}']`);t?t.click():(document.querySelector('[data-tab=M][aria-pressed=false]')?.click(),document.querySelector(`#secM [data-go='${k}']`).click())}}",k);idle=lambda:(g.wait_for_timeout(80),g.wait_for_function("!document.querySelector('#msg').textContent.includes('wird geplant')",timeout=30000))
-    g.goto('http://localhost:8130');g.wait_for_selector('#chips .chip');ok('Karte bleibt grösste Fläche',g.evaluate("document.querySelector('#map').clientWidth")>850)
+    g.goto('http://localhost:8130');g.wait_for_selector('[data-new]:visible');ok('Start ohne Route','Neue Flugroute' in T('#start') and not g.is_visible('#rbar') and not g.locator('.lbl,.wp').count());ofn=lambda p,i:(p.evaluate("document.querySelector('#secM [data-go=N]').click()"),p.click(f'#routes [data-r] >> nth={i}'),p.wait_for_timeout(150));frag=lambda a:g.click(f'[data-ask={a}]') if g.is_visible('#ask') else None;go('H');ok('ohne Route erklärt',g.is_visible('#secO'));ofn(g,0);ok('Karte bleibt grösste Fläche',g.evaluate("document.querySelector('#map').clientWidth")>850)
     ok('LSPV 18.2 NM, 12 min','18.2 NM' in T('#sum') and '12 min' in T('#sum'))
     ok('nur CTR Dübendorf','Freigabe nötig, wenn aktiv: CTR DUEBENDORF.' in T('#rchk'))
     ok('Sicht und Wolken nie erfüllt','Sicht' in T('.it.pilot') and 'Sicht' not in T('.it.ok'))
@@ -18,13 +18,13 @@ try:
     g.fill('#find','Einsiedeln');g.click('#sug button >> nth=-1');idle();ok('Zwischenpunkt','Zwischenpunkt' in T('#stops'))
     k=g.locator('.stop').count();g.click('#add');g.mouse.click(700,500);idle();ok('Punkt auf Karte',g.locator('.stop').count()==k+1);g.click('#undo');ok('Rückgängig',g.locator('.stop').count()==k)
     go('H');ok('Profil breit unter der Karte',g.evaluate("document.querySelector('#prof svg').clientWidth")>850);g.fill('#legs input >> nth=1','1500');g.keyboard.press('Tab');ok('zu tief wird gemeldet',g.locator('.it.bad').count()>0 and '⚠' in T('#chips'));go('R');g.click('#undo')
-    go('N');g.click('#new');idle();g.fill('#find','samedan');g.click('#sug button');idle();ok('Samedan ohne Verstoss',not g.locator('.it.bad').count() and '10500' in T('#sum'))
+    ok('Speichern nur bei Änderung',g.is_visible('#rsave'));g.click('#rclose');ok('Schliessen fragt nach',g.is_visible('#ask'));frag('no');ok('Abbrechen lässt die Route offen',g.is_visible('#rbar'));go('N');g.click('#new');frag('save');ok('neue Route beginnt beim Start','Wähle jetzt dein Ziel' in T('#stops'));g.fill('#find','samedan');g.click('#sug button');idle();ok('Samedan ohne Verstoss',not g.locator('.it.bad').count() and '10500' in T('#sum'))
     go('F');g.select_option('#acr','HB-TDB');ok('Flugzeug ohne Werte = Annahme','Annahmen' in T('#ac'))
     for k,v in(('tas','110'),('roc','600'),('use','20'),('fu','10')):g.fill(f'[data-p={k}]',v);g.keyboard.press('Tab')
     ok('Treibstoff zu knapp gemeldet','Treibstoff reicht nicht' in T('#rchk'));g.fill('[data-p=fu]','100');g.keyboard.press('Tab');ok('Werte übernommen','Werten von HB-TDB' in T('#ac'))
     go('N');g.fill('#rn','Engadin');g.keyboard.press('Tab');ok('umbenannt',g.input_value('#rn')=='Engadin')
     with g.expect_download() as d:g.click('#exp')
-    j=W+'/r.json';d.value.save_as(j);k=T('#sum');g.click('#del');g.set_input_files('#imp',j);g.wait_for_timeout(400);ok('Route als Datei übertragen',g.input_value('#rn')=='Engadin' and T('#sum')==k and g.input_value('#acr')=='HB-TDB')
+    j=W+'/r.json';d.value.save_as(j);k=T('#sum');g.click('#del');g.click('#del');ok('Löschen schliesst die Route',not g.is_visible('#rbar'));g.set_input_files('#imp',j);g.wait_for_timeout(400);ok('Route als Datei übertragen',g.input_value('#rn')=='Engadin' and T('#sum')==k and g.input_value('#acr')=='HB-TDB')
     open(W+'/b.json','w').write('{"format":"vfr-route","version":1,"route":{"w":[{"n":"<img src=x>","e":1,"o":1}],"a":[]}}');g.set_input_files('#imp',W+'/b.json');g.wait_for_timeout(300);ok('kaputte Route abgelehnt','beschädigt' in T('#im2'))
     go('P');g.click('[data-k=wx]');g.wait_for_timeout(200);ok('Checkliste mit Zeit',g.is_checked('[data-k=wx]') and 'fehlt' in T('#dev'))
     go('H');g.fill('#legs input >> nth=0','5000');g.keyboard.press('Tab');go('P');g.wait_for_timeout(200);ok('Checkliste beginnt nach Änderung neu',not g.is_checked('[data-k=wx]'));go('R');g.click('#undo')
@@ -48,9 +48,9 @@ try:
     go('G');g.click('#llist .lg >> nth=1');g.click('#lmap');g.wait_for_timeout(200);ok('Route aus Logbuch auf Karte',g.get_attribute('body','data-page')=='R')
     # Stempeluhr: Zeitpunkte zurückdatieren statt warten
     go('G');g.click('#lclk');g.click('[data-c=go]');ok('Uhr läuft sichtbar auf der Karte','Planung' in T('#tchip'));g.click('[data-ph=out]');g.click('[data-ph=fly]');g.click('[data-ph=deb]')
-    g.evaluate("()=>{const v=JSON.parse(localStorage.vfrT),n=Date.now(),b=[120,90,75,15];v.m.forEach((x,i)=>x.t=n-b[i]*6e4);localStorage.vfrT=JSON.stringify(v)}");g.reload();g.wait_for_selector('#chips .chip');ok('Uhr übersteht Neustart','2:00 Debriefing' in T('#tchip'))
+    g.evaluate("()=>{const v=JSON.parse(localStorage.vfrT),n=Date.now(),b=[120,90,75,15];v.m.forEach((x,i)=>x.t=n-b[i]*6e4);localStorage.vfrT=JSON.stringify(v)}");g.reload();g.wait_for_selector('#start');ok('nach Neustart wieder ohne Route',not g.is_visible('#rbar'));ok('Uhr übersteht Neustart','2:00 Debriefing' in T('#tchip'))
     go('N');ok('Favorit bleibt nach Ändern und Neustart',g.locator('.star[aria-pressed=true]').count()==1 and g.get_attribute('#routes .star >> nth=0','aria-pressed')=='true');g.click('#tchip');g.click('[data-c=end]');ok('Aufteilung nach Tippen',[g.input_value(f'[data-z={k}]') for k in('plan','out','deb')]==['30','15','15'] and g.input_value('[name=min]')=='60' and 'Alles zugeteilt' in T('#lzr'))
-    g.check('[name=m][value=real]');g.fill('[name=reg]','HB-TDC');g.fill('[name=type]','C172');g.fill('[data-z=fuel]','10');save();ok('zu viel verteilt abgelehnt','10 Minuten länger' in T('#lerr'));g.fill('[data-z=plan]','15');ok('Rest sichtbar','5 Minuten noch nicht' in T('#lzr'));save();ok('Gesamtzeit getrennt von Flugzeit','Gesamtaufwand 2:00' in T('#lsum') and '1:42' in T('#lsum') and not g.is_visible('#tchip'))
+    g.check('[name=m][value=real]');g.check('[name=round]');g.fill('[name=reg]','HB-TDC');g.fill('[name=type]','C172');g.fill('[data-z=fuel]','10');save();ok('zu viel verteilt abgelehnt','10 Minuten länger' in T('#lerr'));g.fill('[data-z=plan]','15');ok('Rest sichtbar','5 Minuten noch nicht' in T('#lzr'));save();ok('Gesamtzeit getrennt von Flugzeit','Gesamtaufwand 2:00' in T('#lsum') and '1:42' in T('#lsum') and not g.is_visible('#tchip'))
     g.click('#lclk');g.click('[data-c=go]');g.click('[data-ph=fly]');g.evaluate("()=>{const v=JSON.parse(localStorage.vfrT);v.m.forEach(x=>x.t-=20*36e5);localStorage.vfrT=JSON.stringify(v)}");g.click('[data-c=end]');ok('vergessenes Beenden',g.input_value('[name=ze]')=='' and '16 Stunden' in T('#lerr'));go('G');g.click('#lclk');g.click('[data-c=del]');g.click('[data-c=del]')
     go('G');g.click('#secG [data-go=U]')
     with g.expect_download() as d:g.click('#lexp')
@@ -71,7 +71,7 @@ try:
     g.click('#lfb');g.select_option('[data-q=dn]','d');g.select_option('[data-q=du]','a');g.click('#lsh');ok('keine Treffer verständlich','Kein Flug passt' in T('#llist'));g.click('#lfb');g.click('#lres');g.click('#lsh');ok('zurückgesetzt',g.locator('#llist .lg').count()==31)
     g.click('#llist .lg >> nth=1');ok('importierter Flug lässt sich öffnen',g.input_value('[name=nm2]')=='1');g.fill('[name=note]','x');save();ok('Bearbeiten behält die genaue Zeit','1:40' in T('#lsum'))
     # Abgleich zwischen zwei Geräten: g = PC, k2 = Handy
-    k2=b.new_context(viewport={'width':402,'height':874},accept_downloads=True,service_workers='block').new_page();k2.set_default_timeout(10000);k2.on('pageerror',lambda e:E.append(str(e)));k2.goto('http://localhost:8130');k2.wait_for_selector('#chips .chip')
+    k2=b.new_context(viewport={'width':402,'height':874},accept_downloads=True,service_workers='block').new_page();k2.set_default_timeout(10000);k2.on('pageerror',lambda e:E.append(str(e)));k2.goto('http://localhost:8130');k2.wait_for_selector('#start')
     def senden(p,n):
         p.evaluate("document.querySelector('#secM [data-go=U]').click()")
         with p.expect_download() as d:p.click('#lexp')
@@ -83,7 +83,7 @@ try:
     st="()=>{const r=JSON.parse(localStorage.vfr1).routes;return JSON.stringify([JSON.parse(localStorage.vfrL||'[]').map(x=>[x.id,x.note||'',x.del||0]).sort(),[...new Set(Object.values(r).map(x=>JSON.stringify([x.n,x.a,!!x.fav])))].sort(),Object.entries(JSON.parse(localStorage.vfrP||'{}')).map(([k,v])=>[k,Object.entries(v).sort()])])}"
     laden(k2,senden(g,'/a.zip'));ok('Handy hat alles vom PC',k2.evaluate(st)==g.evaluate(st) and '100' in k2.evaluate(st))
     ok('nochmals laden ändert nichts','Alles war schon vorhanden' in laden(k2,W+'/a.zip'))
-    k2.evaluate("document.querySelector('#secM [data-go=N]').click()");k2.fill('#rn','Handyname');k2.keyboard.press('Tab');go('N');n0=g.locator('#routes .rt').count();g.click('#routes .rt >> nth=-1 >> [data-r]');weg=g.input_value('#rn');g.click('#del');go('G');g.click('#llist .lg >> nth=0');g.click('#ldel');g.click('#ldel')
+    ofn(k2,0);k2.evaluate("document.querySelector('#secM [data-go=N]').click()");k2.fill('#rn','Handyname');k2.keyboard.press('Tab');k2.click('#rsave');go('N');n0=g.locator('#routes .rt').count();g.click('#routes .rt >> nth=-1 >> [data-r]');frag('drop');weg=g.input_value('#rn');go('N');g.click('#del');g.click('#del');go('G');g.click('#llist .lg >> nth=0');g.click('#ldel');g.click('#ldel')
     laden(g,senden(k2,'/h.zip'));ok('Gelöschtes bleibt gelöscht, Name übernommen',(weg not in T('#routes') or g.locator('#routes .rt').count()==n0-1) and 'Handyname' in T('#routes'))
     laden(k2,senden(g,'/a2.zip'));ok('beide Geräte gleich',k2.evaluate(st)==g.evaluate(st))
     with zipfile.ZipFile(W+'/def.zip','w',zipfile.ZIP_DEFLATED) as z:z.writestr('Ordner/vfr-daten.json',zipfile.ZipFile(W+'/a2.zip').read('vfr-daten.json'))
@@ -92,9 +92,10 @@ try:
     with k2.expect_download():k2.click('#xsend')
     ok('Ersatzweg E-Mail',k2.locator('#lmsg a[href^="mailto:"]').count()==1);k2.context.close()
     g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(1500);s.kill();s.wait()
-    g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('#chips .chip',timeout=20000);ok('offline gestartet','NM' in T('#sum'));ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Karte antippen führt weiter',g.locator('.stop').count()>2 or g.is_visible('#secX'))
+    g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('#start',timeout=20000);ok('offline gestartet',g.is_visible('#start'));ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Karte antippen führt weiter',g.locator('.stop').count()>=2 or g.is_visible('#secX'))
+    go('R') if g.locator('.stop').count()>=2 else ofn(g,0)
     zu=[]
-    for k in 'RHCAGQUKMTWLSVPNFDI':
+    for k in 'HRCAGQUKMTWLSVPNFDI':
         g.evaluate(f"document.querySelector('[data-go={k}],[data-tab={k}]').click()");g.wait_for_timeout(60)
         if not g.is_visible('#sec'+k) or g.evaluate("document.querySelector('#sb').scrollWidth-document.querySelector('#sb').clientWidth")>0:zu.append(k)
     ok('alle Seiten am Handy ohne Überbreite '+''.join(zu),not zu);go('R')
