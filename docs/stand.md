@@ -20,7 +20,7 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | Routen benennen, kopieren, als Datei sichern und laden | Browsertest, auch mit beschädigter Datei |
 | Checkliste je Route, beginnt nach Änderungen neu. Übersicht der Daten auf dem Gerät | Browsertest |
 | Flugansicht ohne eigene Position | Browsertest und Sichtkontrolle |
-| Logbuch: echt und Simulator getrennt, Rundflug, Route übernehmen, Sicherung, Zusammenführen ohne Doppelte, Suche, Nachtzeit, CSV | Browsertest |
+| Logbuch: echt und Simulator getrennt, Rundflug, Route übernehmen, Sicherung, Zusammenführen ohne Doppelte, Suche, Sortieren, Filter, Nachtzeit, CSV | Browsertest |
 | Stempeluhr mit Aufteilung der Gesamtzeit, übersteht Neustart, vergessenes Beenden | Browsertest mit zurückdatierten Zeitpunkten |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |

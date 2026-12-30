@@ -64,11 +64,15 @@ try:
     dop=dict(SE[0],id='anderekennung');imp2=lambda n,L:(open(W+n,'w').write(json.dumps({'format':'vfr-logbuch','version':1,'entries':L})),g.set_input_files('#limp',W+n),g.wait_for_timeout(250))
     imp2('/s.json',SE+[dop]);ok('Simulatorflüge geladen, Doppelter erkannt','30 Einträge übernommen, 1 waren schon' in T('#lmsg'));imp2('/s.json',SE+[dop]);ok('zweites Laden verdoppelt nichts','schon vorhanden' in T('#lmsg') and 'übernommen' not in T('#lmsg'))
     go('G');g.check('[name=lm][value=sim]');ok('Sekunden genau summiert','1:40' in T('#lsum') and 'nachts 0:20' in T('#lsum'));g.fill('#lq','testflug 2025-01');ok('Logbuch durchsuchen',g.locator('#llist .lg').count()==10 and '0:13' in T('#lsum'));g.fill('#lq','')
+    g.click('#lfb');g.select_option('[data-q=type]','Testflugzeug');g.fill('[data-q=from]','2025-02-01');g.fill('[data-q=to]','2025-02-28');g.keyboard.press('Tab');ok('Filter zählt Treffer','10 Flüge' in T('#lsh'));g.click('#lsh');ok('Filter gilt für Liste und Summen',g.locator('#llist .lg').count()==10 and '0:13' in T('#lsum') and '10 von 31' in T('#lfc'))
+    g.click('[data-qx=type]');g.click('[data-qx=from]');ok('Filter einzeln entfernen',g.locator('#lfc .chip').count()==1);g.click('[data-qx=to]')
+    g.click('#lfb');g.select_option('#lso','tl');g.click('#lsh');ok('nach Flugzeit sortiert','1:00' in T('#llist .lg >> nth=0') and g.locator('#llist h2').count()==0)
+    g.click('#lfb');g.select_option('[data-q=dn]','d');g.select_option('[data-q=du]','a');g.click('#lsh');ok('keine Treffer verständlich','Kein Flug passt' in T('#llist'));g.click('#lfb');g.click('#lres');g.click('#lsh');ok('zurückgesetzt',g.locator('#llist .lg').count()==31)
     g.click('#llist .lg >> nth=1');ok('importierter Flug lässt sich öffnen',g.input_value('[name=nm2]')=='1');g.fill('[name=note]','x');save();ok('Bearbeiten behält die genaue Zeit','1:40' in T('#lsum'))
     g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(1500);s.kill();s.wait()
     g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('#chips .chip',timeout=20000);ok('offline gestartet','NM' in T('#sum'));ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Karte antippen führt weiter',g.locator('.stop').count()>2 or g.is_visible('#secX'))
     zu=[]
-    for k in 'RHCAGUKMTWLSVPNFDI':
+    for k in 'RHCAGQUKMTWLSVPNFDI':
         g.evaluate(f"document.querySelector('[data-go={k}],[data-tab={k}]').click()");g.wait_for_timeout(60)
         if not g.is_visible('#sec'+k) or g.evaluate("document.querySelector('#sb').scrollWidth-document.querySelector('#sb').clientWidth")>0:zu.append(k)
     ok('alle Seiten am Handy ohne Überbreite '+''.join(zu),not zu);go('R')
