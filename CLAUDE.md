@@ -1,0 +1,34 @@
+# VFR-Routenplaner Schweiz
+
+Oberfläche und Antworten auf Deutsch (Schweizer Schreibweise, ss). Homebase LSZK Speck-Fehraltorf. Flugzeuge: vier Cessna 172 JT-A (Diesel), HB-TDA, HB-TDB, HB-TDC, HB-TDD.
+
+- Auftrag und Phasen: `MASTER-PROMPT.md` (nur lokal, nicht im Repository)
+- Was gebaut, geprüft und offen ist: `docs/stand.md` (nach jeder Phase nachführen)
+- Quellen, ungeklärte Regeln, Rechte: `docs/quellen.md`
+- Anflugkarten: `docs/anflugkarten.md`
+
+**Stand: Prototyp, nichts abgenommen.** Ab hier wird am Laptop mit Claude Code weiterentwickelt.
+
+## Starten und testen
+- Starten: `npx serve` oder `python -m http.server 8000` im Projektordner.
+- `python tests/browser_test.py` (braucht `pip install playwright` und `playwright install chromium`)
+- `node tests/plan_test.js`
+
+## Aufbau
+Statisch, ohne Build-Schritt. Koordinaten in LV95 Meter. Karte `L.CRS.Simple`, 1 Pixel = 50 m, Ursprung E 2443000 / N 1308500.
+- `index.html`: Gerüst. `app.css`: Stil (Rot nur für Bedienung, nie für Warnungen). `app.js`: Oberfläche, Rechnung, Prüfung, PDF. `plan.js`: Geometrie (`Geo`) und Wegsuche (`Planner`).
+- Bedienung: Die Karte füllt immer den Rest. Fünf Tabs (Route, Höhe, Prüfung, Plätze, Mehr) öffnen je eine kurze Seite (`section#sec…`, Liste `PG`, `view(seite, sub)`). `data-go` öffnet eine Unterseite mit Zurück. Handy bis 700 px: Seite von unten, Start nur mit Karte. Warnungen stehen als `#chips` immer auf der Karte, Erklärungen zugeklappt auf der Seite Prüfung. Eine Seite, eine Aufgabe, wenig Text.
+- Wichtige Funktionen in `app.js`: `build()` plant, `tune()` gleicht mit dem Steigflug ab, `calc()` rechnet Kurs, Zeit und Höhe entlang der Route, `check()` Lufträume und Abstände, `tops()` höchste Stellen, `rules()` Regelprüfung, `prof()` Profil, `topView()` und `report()` PDF.
+- Route: `{n,w:[{n,e,o,id?,via?,over?,hold?}],a:[ft je Teilstrecke],fail,info,ac,own?}`. `ac` Kennzeichen, `own` eigener Name. `id` Flugplatz, `via` Zwischenpunkt, `over` Überflug, `hold` zuerst beim Platz auf diese Höhe steigen. Speicher: localStorage `vfr1`, Luftraumdatei `vfrR`, Flugzeugprofile `vfrP`, Checklisten `vfrC`, PDFs in IndexedDB `vfr`.
+- `data/grids.json`: Gelände und Hindernisse, Maximum je 250-m-Feld, 1650 × 1040, uint16 Meter, base64 je Zeile. 0 = keine Daten oder kein Hindernis.
+- `data/info.json` (von Hand gepflegt): `k` a = kommt in Frage, e = eingeschränkt, n = nicht für auswärtige Motorflugzeuge, u = unklar. `ok` 1 = Webadresse geprüft.
+- `data/rules.json`: Texte im Tab «VFR-Regeln» mit Quellen. Die Rechnung dazu steht in `rules()` in `app.js`: beides zusammen ändern.
+- `data/airspaces.json`, `airfields.json`, `border.json`, `peaks.json`, `places.json`: aus `tools/`.
+- `sw.js`: nach jeder Änderung `VERSION` erhöhen, neue Dateien in `FILES` eintragen.
+
+## Regeln
+- Es geht um echte Flüge. Keine Frequenz, Höhe oder Regel ohne Quelle und Stand. Unbekanntes als unbekannt zeigen, nie als frei oder erfüllt.
+- Wetterabhängiges steht immer unter «Vom Piloten zu prüfen».
+- Der Hinweis «Planungshilfe» bleibt sichtbar.
+- Nie ins Repository: PDFs von skyguide, Luftraumdatei des SHV.
+- Vor allem Öffentlichen (Repository, Webseite) den Besitzer fragen.

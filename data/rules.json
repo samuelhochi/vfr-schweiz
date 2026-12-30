@@ -1,0 +1,281 @@
+[
+[
+"Sicht und Wolken",
+[
+[
+"Luftraum C, D und E unter FL 100",
+"Flugsicht mindestens 5 km. Abstand zu Wolken mindestens 1500 m waagrecht und 1000 ft (300 m) senkrecht.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+],
+[
+"SERA.5001",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01250_SERA5001_VMC_visibility_and_distance_from_cloud_minima.htm"
+]
+]
+],
+[
+"Ab FL 100, alle Klassen",
+"Flugsicht mindestens 8 km. Abstand zu Wolken mindestens 1500 m waagrecht und 1000 ft senkrecht.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+],
+[
+"SERA.5001",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01250_SERA5001_VMC_visibility_and_distance_from_cloud_minima.htm"
+]
+]
+],
+[
+"Luftraum G bis 1000 ft über Grund",
+"Ausserhalb von Wolken und immer mit Sicht auf den Boden. Flugsicht mindestens 5 km.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+],
+[
+"VRV-L Art. 23, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+],
+[
+"Luftraum G von 1000 bis 2000 ft über Grund",
+"Flugsicht mindestens 5 km. Abstand zu Wolken 1500 m und 1000 ft. Weniger Wolkenabstand ist nur mit eingeschaltetem Transponder erlaubt, dann ausserhalb von Wolken mit Bodensicht.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+],
+[
+"VRV-L Art. 23 und 29, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+],
+[
+"Schweizer Ausnahme in Luftraum G",
+"1500 m Flugsicht genügen, wenn du höchstens 140 kt IAS fliegst und Verkehr und Hindernisse rechtzeitig siehst, oder wo kaum Verkehr zu erwarten ist. Für die Planung verwendet die App 5 km.",
+[
+[
+"VRV-L Art. 23 Abs. 4, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+],
+[
+"Sonder-VFR in einer Kontrollzone",
+"Nur mit Freigabe der Flugsicherung: ausserhalb von Wolken mit Bodensicht, mindestens 1500 m Sicht, höchstens 140 kt IAS.",
+[
+[
+"SERA.5010",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01310_SERA5010_Special_VFR_in_control_zones.htm"
+]
+]
+]
+]
+],
+[
+"Mindestflughöhe",
+[
+[
+"Über dicht besiedeltem Gebiet und Menschenansammlungen",
+"Mindestens 1000 ft (300 m) über dem höchsten Hindernis im Umkreis von 600 m.",
+[
+[
+"VRV-L Art. 28, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+],
+[
+"SERA.5005 (f)",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01280_SERA5005_Visual_flight_rules.htm"
+]
+]
+],
+[
+"Überall sonst",
+"Mindestens 500 ft (150 m) über Grund oder Wasser und über dem höchsten Hindernis im Umkreis von 150 m.",
+[
+[
+"VRV-L Art. 28, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+],
+[
+"SERA.5005 (f)",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01280_SERA5005_Visual_flight_rules.htm"
+]
+]
+],
+[
+"Ausnahmen",
+"Tiefer nur bei Start und Landung und in wenigen Sonderfällen, zum Beispiel Notlandeübungen mit Fluglehrer ausserhalb dicht besiedelter Gebiete.",
+[
+[
+"VRV-L Art. 28 Abs. 2, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+],
+[
+"Landschaftsruhezonen",
+"Mit Motorflugzeugen möglichst meiden, sonst deutlich höher als die Mindesthöhe und auf kurzem Weg überfliegen. Das ist eine Empfehlung.",
+[
+[
+"BAZL, Landschaftsruhezonen",
+"https://www.bazl.admin.ch/de/landschaftsruhezonen"
+]
+]
+]
+]
+],
+[
+"Lufträume",
+[
+[
+"Klasse C und D (CTR, TMA)",
+"Vor dem Einflug Funkkontakt und Freigabe der Flugsicherung.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+]
+]
+],
+[
+"Klasse E und G",
+"Für Sichtflug keine Freigabe nötig. Luftraum G reicht normalerweise bis 2000 ft über Grund, darüber beginnt E.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+],
+[
+"VRV-L Art. 23",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+],
+[
+"Sperrgebiete (LS-R) und Gefahrengebiete (LS-D)",
+"Aktivierung vor jedem Flug im DABS und in den NOTAM prüfen.",
+[
+[
+"skybriefing",
+"https://www.skybriefing.com"
+]
+]
+],
+[
+"Transponder",
+"Mode S ist Pflicht in C und D, in E ab 7000 ft AMSL und bei Nacht-VFR. Ein eingebauter Transponder bleibt immer eingeschaltet. Ohne andere Anweisung Code 7000 mit Höhenübermittlung.",
+[
+[
+"Legende Luftfahrtkarte ICAO, Ausgabe 2026",
+"https://www.swisstopo.admin.ch/dam/en/sd-web/oAbJkfKRzznX/LegendeICAO_A4_2026.pdf"
+],
+[
+"VRV-L Art. 29, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+]
+]
+],
+[
+"Reiseflughöhe",
+[
+[
+"Halbkreisregel",
+"Missweisender Kurs 000 bis 179 Grad: ungerade Tausender plus 500 ft (3500, 5500, 7500). Kurs 180 bis 359 Grad: gerade Tausender plus 500 ft (4500, 6500, 8500). SERA verlangt das im Reiseflug über 3000 ft. Das BAZL empfiehlt es 2026 ausdrücklich. Eine Schulung von 2018 nennt für die Schweiz eine Ausnahme. Ob sie noch gilt, bitte im VFR Manual (RAC) oder mit dem Fluglehrer klären.",
+[
+[
+"BAZL, 4. Juni 2026",
+"https://www.bazl.admin.ch/de/refresher-sicht-und-instrumentenfluege-in-der-tmz-de"
+],
+[
+"SERA.5005 (g)",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01280_SERA5005_Visual_flight_rules.htm"
+],
+[
+"FFAC-Schulung 2018",
+"https://ffac.ch/wp-content/uploads/2020/07/Luftrechtsrefresher-2018-Pr%C3%A4sentation.pdf"
+]
+]
+]
+]
+],
+[
+"Vorfahrt",
+[
+[
+"Ausweichen",
+"Kreuzende Kurse: Wer den anderen rechts sieht, weicht aus. Gegenkurs: beide nach rechts. Überholen: rechts vorbei, das überholte Flugzeug hat Vorrang. Landende Flugzeuge haben Vorrang.",
+[
+[
+"SERA.3210",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/00850_SERA3210_Right-of-way.htm"
+]
+]
+]
+]
+],
+[
+"Flugplan, Ausland und Nacht",
+[
+[
+"Flug ins Ausland",
+"Flugplan mindestens 60 Minuten vor dem Abflug aufgeben. Zusätzlich gelten Zollvorschriften, in der Regel Start und Landung auf einem Zollflugplatz.",
+[
+[
+"SERA.4001",
+"https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01090_SERA4001_Submission_of_a_flight_plan.htm"
+],
+[
+"BAZG",
+"https://www.bazg.admin.ch/de/grenzueberschreitende-fluege-und-zollbestimmungen"
+]
+]
+],
+[
+"Nacht-VFR",
+"Nur mit Nachtflugberechtigung, Flugplan und auf zugelassenen Plätzen. Flugsicht 8 km, Wolkenabstand 1500 m und 1000 ft. Diese App plant nur Tagflüge.",
+[
+[
+"VRV-L Art. 27, Stand 11.03.2021",
+"https://res.cloudinary.com/adminch/image/private/s--pWhybnbJ--/v1719842596/Bundespublikationen/748-121-11d.pdf"
+]
+]
+]
+]
+],
+[
+"Treibstoff und Sauerstoff",
+[
+[
+"Endreserve",
+"VFR bei Tag 30 Minuten, bei Nacht 45 Minuten, zusätzlich zum geplanten Verbrauch. Verbrauch nur aus dem Flughandbuch.",
+[
+[
+"AMC1 NCO.OP.125(b)",
+"https://regulatorylibrary.caa.co.uk/965-2012/Content/Document%20Structure/07%20NCO/3%20AMC/AMC1%20NCO%20OP%20125%20b%20Fuel%20energy.htm"
+]
+]
+],
+[
+"Sauerstoff",
+"Vor Flügen in grosser Höhe Sauerstoffmangel einplanen: Höhe, Dauer, Gesundheit und Gewöhnung der Personen an Bord beurteilen.",
+[
+[
+"AMC1 NCO.OP.190(a)",
+"https://regulatorylibrary.caa.co.uk/965-2012/Content/Document%20Structure/07%20NCO/3%20AMC/AMC1%20NCO%20OP%20190%20a%20Use%20of%20supplemental.htm"
+]
+]
+]
+]
+]
+]

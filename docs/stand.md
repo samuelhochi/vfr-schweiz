@@ -1,0 +1,54 @@
+# Stand am 30.12.2026, nach dem Umbau der Bedienung
+
+Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Unter Windows (Edge) wurde nur die Vorversion gestartet, auch offline. Nicht geprüft auf iPhone oder in Safari. Kein Fluglehrer hat etwas davon beurteilt. Nichts ist online gestellt, es gibt noch kein GitHub-Repository.
+
+## Gebaut und geprüft
+
+| Funktion | Wie geprüft |
+|---|---|
+| Bedienung mit Karte im Zentrum, fünf Tabs, Unterseiten, Warnungen auf der Karte, Karte antippen | Browsertest (37 Prüfungen) und Sichtkontrolle, Desktop und 402 px |
+| Luftfahrtkarte, Zoom, Verschieben, Route und Flughöhe auf der Karte | Browsertest und Sichtkontrolle |
+| Ein oder mehrere Ziele, Zwischenpunkte (Ortssuche, Tippen), Rückgängig | Browsertest |
+| Automatische Planung um Gelände und Lufträume | 10 Ziele ab LSZK oder LSPV gerechnet. 8 mit höchstens 9500 ft gefunden, Samedan und Locarno erst höher |
+| Regelprüfung der automatischen Routen | 12 Ziele (LSPV, LSZN, LSZM, LSZF, LSZB, LSPF, LSZR, LSZS, LSZL, LSGS, LSZA, LSGG): kein Punkt «Nicht erfüllt», mehrere «Klären» |
+| Geländeschnitt mit höchsten Stellen und 1 km seitlich | Browsertest. Geländedaten gegen 12266 Gipfel und Hügel verglichen, siehe unten |
+| Tab «VFR-Regeln» mit 20 Regeln | Anzeige geprüft, Inhalt siehe `quellen.md` |
+| PDF-Auswertung, Anzeige, Speichern, auch offline | Browsertest und Sichtkontrolle |
+| PDF importieren, ablehnen falscher Dateien, öffnen | Browsertest mit einer Test-PDF, keine echte VAC |
+| Luftraumdatei des SHV laden (Sperr- und Gefahrengebiete) | Test mit der Datei vom 30.12.2026: 65 Gebiete gelesen, falsche Datei abgelehnt |
+| Flugzeugprofile (leer, Werte trägt der Besitzer ein), Mindest-Treibstoff mit 30 min Reserve | Browsertest |
+| Routen benennen, kopieren, als Datei sichern und laden | Browsertest, auch mit beschädigter Datei |
+| Checkliste je Route, beginnt nach Änderungen neu. Übersicht der Daten auf dem Gerät | Browsertest |
+| Flugansicht ohne eigene Position | Browsertest und Sichtkontrolle |
+| Offline-Start | Browsertest ohne Server |
+| Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
+
+## Teilweise oder ungeprüft
+
+- Status der Anflugkarten: «Aktuell bestätigt» wird von Hand gesetzt. Kein Vergleich mit der Checkliste.
+- PDF teilen auf dem iPhone ist eingebaut, aber nie ausgeführt.
+- `tools/fetch.py` wurde in dieser Fassung nicht erneut ausgeführt.
+- Die Karten- und Luftraumdaten der Vorversion sind unverändert übernommen.
+- Handgeplante Strecken LSZK nach LSPV und LSZN (`HAND` in `app.js`): ohne aktuelle VAC geplant.
+- `EXTRA` in `app.js`: Frequenzen und Hinweise für LSZK, LSPV, LSZN aus ICAO-Karte und Betreiberseiten, vor Gebrauch mit dem VFR Manual abgleichen.
+
+## Offen
+
+- Echte Werte für HB-TDA bis HB-TDD, zugelassene Treibstoffe, Masse und Schwerpunkt, Start- und Landestrecke.
+- Eigene Position, GPX-Export, Wiederherstellen nach Rückgängig.
+- Höhe, Piste, Frequenz und PPR vollständig und einheitlich für alle Plätze.
+- Webadresse nicht bestätigt: LSGE, LSGP, LSPN, LSTB, LSTO, LSZE, LSZL, LSZO, LSZU. Zulassung unklar: vier Plätze mit `"k":"u"` in `data/info.json`.
+- Dicht besiedelte Gebiete, Tageslicht, NOTAM, DABS, Wetter, Aktivierung der Lufträume.
+- Hinweis auf neue App-Version, Datenstand und Ablauf der Karte (ab 18.03.2027).
+- Code in Module aufteilen und lesbar machen, Planung in einen Web Worker.
+
+## Bekannte Schwächen der Rechnung
+
+- **Gelände:** höchster Wert je 250-m-Feld aus swissALTIRegio (10 m), dazu Gipfelhöhen aus swissNAMES3D. Vor dem Einrechnen der Gipfel lagen 217 von 12266 Punkten unter der Namensliste, 33 um mehr als 3 m, höchstens 34 m. Bäume und Gebäude fehlen.
+- **Hindernisse:** nur Schweiz, nur was das BAZL erfasst. Seile sind als gerade Linien auf der Höhe des höheren Endes gerechnet.
+- **Ausland:** Lufträume und Hindernisse fehlen. Solche Strecken gelten als nicht geprüft. Die Planung meidet das Ausland, verbietet es aber nicht.
+- **Start und Landung:** Die ersten 2 NM und letzten 1.5 NM sind vom Abstandswert ausgenommen. Kollisionen mit dem Gelände werden ab 0.5 NM gemeldet.
+- **Steigflug:** 500 ft/min und TAS 90 kt sind Annahmen, unabhängig von Höhe und Beladung. Reicht das nicht, verlangt die App, zuerst beim Platz zu steigen. Ob dort Platzrunde und Luftraum das zulassen, prüft sie nicht. Am Ziel bleibt die Flughöhe bis über den Platz stehen.
+- **Luftraum:** FL gilt als Hundert Fuss, ohne QNH. Die amtlichen Daten enthalten Grenzen, aber keine Klasse und keine Zeiten. Freigabepflichtig gelten vereinfacht alle CTR, TMA, CTA und AWY.
+- **Reiseflughöhe:** Die Planung achtet noch nicht auf die Halbkreisregel, die Prüfung meldet Abweichungen.
+- **Missweisung:** lineare Näherung für Januar 2027.

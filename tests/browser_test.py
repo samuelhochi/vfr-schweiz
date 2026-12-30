@@ -1,0 +1,51 @@
+# Oberflächentest. pip install playwright && playwright install chromium
+# Aufruf vom Projektordner: python tests/browser_test.py   (CHROME=/pfad für einen vorhandenen Chrome)
+import subprocess,sys,time,os,tempfile
+from playwright.sync_api import sync_playwright
+W=tempfile.mkdtemp();s=subprocess.Popen([sys.executable,'-m','http.server','8130'],stderr=subprocess.DEVNULL,stdout=subprocess.DEVNULL);time.sleep(1);n=[0,0]
+def ok(name,v):n[0 if v else 1]+=1;print('ok    ' if v else 'FEHLER',name)
+try:
+  with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox']);c=b.new_context(viewport={'width':1360,'height':900},accept_downloads=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)))
+    T=g.text_content;go=lambda k:g.evaluate("k=>{if(document.body.dataset.page!==k){const t=document.querySelector(`[data-tab='${k}']`);t?t.click():(document.querySelector('[data-tab=M][aria-pressed=false]')?.click(),document.querySelector(`#secM [data-go='${k}']`).click())}}",k);idle=lambda:(g.wait_for_timeout(80),g.wait_for_function("!document.querySelector('#msg').textContent.includes('wird geplant')",timeout=30000))
+    g.goto('http://localhost:8130');g.wait_for_selector('.chip');ok('Karte bleibt grösste Fläche',g.evaluate("document.querySelector('#map').clientWidth")>850)
+    ok('LSPV 18.2 NM, 12 min','18.2 NM' in T('#sum') and '12 min' in T('#sum'))
+    ok('nur CTR Dübendorf','Freigabe nötig, wenn aktiv: CTR DUEBENDORF.' in T('#rchk'))
+    ok('Sicht und Wolken nie erfüllt','Sicht' in T('.it.pilot') and 'Sicht' not in T('.it.ok'))
+    ok('Sperrgebiete ohne Datei ungeprüft','Nicht geprüft' in T('#rst'));ok('Warnung auf der Karte','Sperrgebiete ungeprüft' in T('#chips') and 'zu klären' in T('#chips'));ok('Geländeschnitt',g.locator('#tops tr').count()>4)
+    go('N');g.click('#routes button >> nth=1');go('R');ok('LSZN 20.9 NM, 14 min','20.9 NM' in T('#sum') and '14 min' in T('#sum'))
+    g.fill('#find','moll');g.click('#sug button');idle();ok('mehrere Ziele','LSZM' in T('#stops') and 'Zwischenlandung' in T('#stops'))
+    g.fill('#find','Einsiedeln');g.click('#sug button >> nth=-1');idle();ok('Zwischenpunkt','Zwischenpunkt' in T('#stops'))
+    k=g.locator('.stop').count();g.click('#add');g.mouse.click(700,500);idle();ok('Punkt auf Karte',g.locator('.stop').count()==k+1);g.click('#undo');ok('Rückgängig',g.locator('.stop').count()==k)
+    go('H');ok('Profil breit unter der Karte',g.evaluate("document.querySelector('#prof svg').clientWidth")>850);g.fill('#legs input >> nth=1','1500');g.keyboard.press('Tab');ok('zu tief wird gemeldet',g.locator('.it.bad').count()>0 and '⚠' in T('#chips'));go('R');g.click('#undo')
+    go('N');g.click('#new');idle();g.fill('#find','samedan');g.click('#sug button');idle();ok('Samedan ohne Verstoss',not g.locator('.it.bad').count() and '10500' in T('#sum'))
+    go('F');g.select_option('#acr','HB-TDB');ok('Flugzeug ohne Werte = Annahme','Annahmen' in T('#ac'))
+    for k,v in(('tas','110'),('roc','600'),('use','20'),('fu','10')):g.fill(f'[data-p={k}]',v);g.keyboard.press('Tab')
+    ok('Treibstoff zu knapp gemeldet','Treibstoff reicht nicht' in T('#rchk'));g.fill('[data-p=fu]','100');g.keyboard.press('Tab');ok('Werte übernommen','Werten von HB-TDB' in T('#ac'))
+    go('N');g.fill('#rn','Engadin');g.keyboard.press('Tab');ok('umbenannt',g.input_value('#rn')=='Engadin')
+    with g.expect_download() as d:g.click('#exp')
+    j=W+'/r.json';d.value.save_as(j);k=T('#sum');g.click('#del');g.set_input_files('#imp',j);g.wait_for_timeout(400);ok('Route als Datei übertragen',g.input_value('#rn')=='Engadin' and T('#sum')==k and g.input_value('#acr')=='HB-TDB')
+    open(W+'/b.json','w').write('{"format":"vfr-route","version":1,"route":{"w":[{"n":"<img src=x>","e":1,"o":1}],"a":[]}}');g.set_input_files('#imp',W+'/b.json');g.wait_for_timeout(300);ok('kaputte Route abgelehnt','beschädigt' in T('#im2'))
+    go('P');g.click('[data-k=wx]');g.wait_for_timeout(200);ok('Checkliste mit Zeit',g.is_checked('[data-k=wx]') and 'fehlt' in T('#dev'))
+    go('H');g.fill('#legs input >> nth=0','5000');g.keyboard.press('Tab');go('P');g.wait_for_timeout(200);ok('Checkliste beginnt nach Änderung neu',not g.is_checked('[data-k=wx]'));go('R');g.click('#undo')
+    g.click('#fg');ok('Flugansicht','ft AMSL' in T('#fd') and not g.is_visible('#side'));g.click('#ff');g.screenshot(path=W+'/f.png');g.click('#fc');g.wait_for_timeout(200);ok('fehlende VAC gemeldet','keine VAC' in T('#fn'));g.click('#fx')
+    g.click('#pdf');g.wait_for_selector('#view:not([hidden]) canvas',timeout=30000)
+    with g.expect_download() as d:g.click('#dl')
+    f=W+'/r.pdf';d.value.save_as(f);ok('PDF gespeichert',open(f,'rb').read(5)==b'%PDF-' and os.path.getsize(f)>2e5);g.click('#vc')
+    go('V');ok('Regeln-Tab',g.locator('.rule').count()==20);go('A');g.fill('#q','speck');g.click('#lst button');g.click('#idt summary')
+    open(W+'/x.pdf','w').write('kein pdf')
+    def imp(x):
+        g.set_input_files('[name=file]',x);g.fill('[name=sheet]','TEST');g.fill('[name=amdt]','1');g.fill('[name=from]','2026-01-01');g.click('#fi button');g.wait_for_timeout(500)
+    imp(W+'/x.pdf');ok('falsche PDF abgelehnt','keine PDF' in T('#im'));imp(f);ok('PDF importiert, Status ungeprüft','Nicht geprüft' in T('#cards'))
+    g.click('[data-open]');g.wait_for_selector('#view:not([hidden]) canvas');ok('PDF offen','TEST' in T('#vt'))
+    g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(1500);s.kill();s.wait()
+    g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('.chip',timeout=20000);ok('offline gestartet','NM' in T('#sum'));ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Karte antippen führt weiter',g.locator('.stop').count()>2 or g.is_visible('#secX'))
+    zu=[]
+    for k in 'RHCAMTWLSVPNFDI':
+        g.evaluate(f"document.querySelector('[data-go={k}],[data-tab={k}]').click()");g.wait_for_timeout(60)
+        if not g.is_visible('#sec'+k) or g.evaluate("document.querySelector('#sb').scrollWidth-document.querySelector('#sb').clientWidth")>0:zu.append(k)
+    ok('alle Seiten am Handy ohne Überbreite '+''.join(zu),not zu);go('R')
+    ok('keine Überbreite am Handy',g.evaluate('document.documentElement.scrollWidth')<=402)
+    g.click('#pdf');g.wait_for_selector('#view:not([hidden]) canvas',timeout=30000);ok('PDF offline',True);ok('keine Fehler '+'; '.join(E),not E)
+finally:s.kill()
+print(n[0],'bestanden,',n[1],'fehlgeschlagen');sys.exit(bool(n[1]))

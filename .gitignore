@@ -1,0 +1,10 @@
+work/
+__pycache__/
+node_modules/
+# Luftraumdatei des SHV: Mitliefern nicht erlaubt
+airspaces*.geojson
+shv*.json
+# VAC-PDFs nie ins Repository
+*.pdf
+# Persönlicher Auftrag, nur lokal
+MASTER-PROMPT.md
