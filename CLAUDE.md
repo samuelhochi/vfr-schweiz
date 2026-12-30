@@ -7,7 +7,7 @@ Oberfläche und Antworten auf Deutsch (Schweizer Schreibweise, ss). Homebase LSZ
 - Quellen, ungeklärte Regeln, Rechte: `docs/quellen.md`
 - Anflugkarten: `docs/anflugkarten.md`
 
-**Stand: Prototyp, nichts abgenommen.** Ab hier wird am Laptop mit Claude Code weiterentwickelt.
+**Stand: online und benutzbar, aber von keinem Fluglehrer abgenommen.** Offenes steht in `docs/stand.md`.
 
 ## Starten und testen
 - Starten: `npx serve` oder `python -m http.server 8000` im Projektordner.
@@ -19,6 +19,7 @@ Statisch, ohne Build-Schritt. Koordinaten in LV95 Meter. Karte `L.CRS.Simple`, 1
 - `index.html`: Gerüst. `app.css`: Stil (Rot nur für Bedienung, nie für Warnungen). `app.js`: Oberfläche, Rechnung, Prüfung, PDF. `plan.js`: Geometrie (`Geo`) und Wegsuche (`Planner`).
 - Gestaltung (Samuel, 30.12.2026: Menü war unübersichtlich, alles fett): grauer Grund, weisse Gruppen, kleine graue Überschriften, Symbole im Menü «Mehr», Fett nur für Namen und Werte. `.mi` und `details` hintereinander bilden in app.css von selbst eine Gruppe.
 - Handy (Vorgabe von Samuel, 30.12.2026): In jeder Ansicht bleibt mindestens die halbe Bildschirmhöhe freie Karte, auch mit offener Tastatur (`#side` in app.css, `kbd()`). Nur Text- und Formularseiten lassen sich am Griff hochziehen, nie von selbst. Startknöpfe sind Symbole mit `title` und `aria-label`.
+- Vorgeschlagene Höhen sind grau (`input.vs`), eigene schwarz und fett.
 - Karten: Seite `secZ` «Luftfahrtkarte ICAO» (`karten()`), Seite `secB` «Sichtanflugkarten VAC» (`vacs()`). Diese amtlichen Namen überall verwenden. `KST` ist der Stand der ICAO-Karte, online gegen data.geo.admin.ch verglichen. Die Area Chart ICAO 1:250'000 «Zurich Area» gehört skyguide und ist nicht frei: nie ins Repo.
 - Routenpunkte: Liste, Karte, Profil und PDF zeigen alle Punkte mit gleicher Nummer, Ortschaft, Koordinaten und Höhe. `via:1` = vom Piloten gesetzt, `via:2` = automatischer Punkt, den er verschoben oder in der Höhe geändert hat. Beide ändert die Planung nicht. Getippte Punkte werden nie verschoben, `place1()` nennt ab 1 km Abstand und Richtung zur Ortschaft.
 - Bedienung: Die Karte füllt immer den Rest. Sechs Tabs (Route, Höhe, Prüfung, Plätze, Logbuch, Mehr) öffnen je eine kurze Seite (`section#sec…`, Liste `PG`, `view(seite, sub)`). `data-go` öffnet eine Unterseite mit Zurück. Handy bis 700 px: Seite von unten, Start nur mit Karte. Warnungen stehen als `#chips` immer auf der Karte, Erklärungen zugeklappt auf der Seite Prüfung. Eine Seite, eine Aufgabe, wenig Text.
@@ -36,7 +37,7 @@ Statisch, ohne Build-Schritt. Koordinaten in LV95 Meter. Karte `L.CRS.Simple`, 1
 - `data/info.json` (von Hand gepflegt): `k` a = kommt in Frage, e = eingeschränkt, n = nicht für auswärtige Motorflugzeuge, u = unklar. `ok` 1 = Webadresse geprüft.
 - `data/rules.json`: Texte im Tab «VFR-Regeln» mit Quellen. Die Rechnung dazu steht in `rules()` in `app.js`: beides zusammen ändern.
 - `data/airspaces.json`, `airfields.json`, `border.json`, `peaks.json`, `places.json`: aus `tools/`.
-- `sw.js`: nach jeder Änderung `VERSION` erhöhen, neue Dateien in `FILES` eintragen.
+- `sw.js`: nach jeder Änderung `VERSION` erhöhen, neue Dateien in `FILES` eintragen. Neue Versionen lädt der Service Worker im Hintergrund, `#upd` bietet den Neustart an. Nie ohne Antippen neu laden.
 
 ## Regeln
 - Es geht um echte Flüge. Keine Frequenz, Höhe oder Regel ohne Quelle und Stand. Unbekanntes als unbekannt zeigen, nie als frei oder erfüllt.

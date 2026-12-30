@@ -123,3 +123,6 @@ nav button{font-weight:500}#pill>b{font-weight:650}
 #kart>p:not(.note),#tops{background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 8px}#kart>p>b{font-weight:600}#sb h2 small{font-size:inherit;font-weight:400}#sb h2 small::before{content:"· "}#tops tr:last-child td{border-bottom:0}
 /* PDF-Zeile samt Löschknopf als eine Karte, Luft unter dem letzten Hinweis in «Werte für die Planung» */
 #sb .doc{background:#fff;border-radius:12px;overflow:hidden;margin:0 0 8px}#sb .doc .mi{margin:0;border-radius:0}#sb .doc>button:last-child{border-bottom:0}#sb details.vals[open]{padding-bottom:12px!important}
+#lq:not([hidden]){margin-bottom:10px}
+.alt input.vs{font-weight:500;color:var(--soft)}.stop .fx{width:74px}.stop small{margin-right:6px}#stops .stop:has(+.s){border-bottom:0}#upd .note{display:flex;align-items:center;gap:10px}#upd button{min-height:36px;color:var(--red)}
+.flying #upd{display:none}

@@ -1,13 +1,15 @@
-# Stand am 30.12.2026, nach dem Umbau der Bedienung
+# Stand am 30.12.2026 (Version 30-19)
 
-Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Unter Windows (Edge) wurde nur die Vorversion gestartet, auch offline. Nicht geprüft auf iPhone oder in Safari. Kein Fluglehrer hat etwas davon beurteilt. Online seit 30.12.2026: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
+Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
+
+«Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Jede Version wurde nach dem Hochladen auch unter Windows in Edge angeschaut. Auf dem iPhone hat der Besitzer eine frühere Version vom 30.12.2026 ausprobiert, auch im Flugmodus. Seither geänderte Teile sind dort nicht geprüft: Aufteilung mit halbem Bildschirm Karte, Tastatur, neues Menü, Hinweis auf neue Version.
 
 ## Gebaut und geprüft
 
 | Funktion | Wie geprüft |
 |---|---|
 | Bedienung mit Karte im Zentrum, sechs Tabs, Unterseiten, Warnungen auf der Karte, Karte antippen | Browsertest und Sichtkontrolle, Desktop und 402 px |
-| Luftfahrtkarte, Zoom, Verschieben, Route und Flughöhe auf der Karte | Browsertest und Sichtkontrolle |
+| Luftfahrtkarte ICAO, Zoom, Verschieben, Route und Flughöhe auf der Karte | Browsertest und Sichtkontrolle |
 | Ein oder mehrere Ziele, Zwischenpunkte (Ortssuche, Tippen), Rückgängig | Browsertest |
 | Automatische Planung um Gelände und Lufträume | 10 Ziele ab LSZK oder LSPV gerechnet. 8 mit höchstens 9500 ft gefunden, Samedan und Locarno erst höher |
 | Regelprüfung der automatischen Routen | 12 Ziele (LSPV, LSZN, LSZM, LSZF, LSZB, LSPF, LSZR, LSZS, LSZL, LSGS, LSZA, LSGG): kein Punkt «Nicht erfüllt», mehrere «Klären» |
@@ -27,26 +29,29 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | Stempeluhr mit Aufteilung der Gesamtzeit, übersteht Neustart, vergessenes Beenden | Browsertest mit zurückdatierten Zeitpunkten |
 | Alle Routenpunkte mit Koordinaten und Höhe, mindestens halber Bildschirm Karte auf dem Handy | Browsertest in Handygrösse 402 x 874, Tastatur nur nachgestellt, nicht auf dem iPhone |
 | Abgleich Handy und PC: ZIP oder JSON, Vorschau, Zusammenführen, Rückgängig | Browsertest mit zwei getrennten Profilen. Teilen-Menü auf dem iPhone nie ausgeführt |
+| Menü in Gruppen mit Symbolen, Seiten «Luftfahrtkarte ICAO» (Kartenstand, Online-Vergleich) und «Sichtanflugkarten VAC» | Browsertest und Sichtkontrolle aller Seiten |
+| Hinweis «Neue Version geladen» mit Neustart, Versionsanzeige unter «Über die App» | Browsertest, dazu einmal mit echtem Versionswechsel |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 
 ## Teilweise oder ungeprüft
 
-- Status der Anflugkarten: «Aktuell bestätigt» wird von Hand gesetzt. Kein Vergleich mit der Checkliste.
+- Status der Sichtanflugkarten: «Aktuell bestätigt» wird von Hand gesetzt. Kein Vergleich mit der Checkliste.
 - PDF teilen auf dem iPhone ist eingebaut, aber nie ausgeführt.
 - `tools/fetch.py` wurde in dieser Fassung nicht erneut ausgeführt.
 - Die Karten- und Luftraumdaten der Vorversion sind unverändert übernommen.
 - Handgeplante Strecken LSZK nach LSPV und LSZN (`HAND` in `app.js`): ohne aktuelle VAC geplant.
-- `EXTRA` in `app.js`: Frequenzen und Hinweise für LSZK, LSPV, LSZN aus ICAO-Karte und Betreiberseiten, vor Gebrauch mit dem VFR Manual abgleichen.
+- `EXTRA` in `app.js`: Frequenzen und Hinweise für LSZK, LSPV, LSZN aus Luftfahrtkarte ICAO und Betreiberseiten, vor Gebrauch mit dem VFR Manual abgleichen.
 
 ## Offen
 
 - Echte Werte für HB-TDA bis HB-TDD, zugelassene Treibstoffe, Masse und Schwerpunkt, Start- und Landestrecke.
 - Eigene Position, GPX-Export, Wiederherstellen nach Rückgängig.
 - Höhe, Piste, Frequenz und PPR vollständig und einheitlich für alle Plätze.
-- Webadresse nicht bestätigt: LSGE, LSGP, LSPN, LSTB, LSTO, LSZE, LSZL, LSZO, LSZU. Zulassung unklar: vier Plätze mit `"k":"u"` in `data/info.json`.
+- Webadresse nicht bestätigt: LSTB, LSTO, LSZE. Zulassung für auswärtige Motorflugzeuge unklar: LSPO und LSPR (`"k":"u"` in `data/info.json`).
 - Dicht besiedelte Gebiete, Tageslicht, NOTAM, DABS, Wetter, Aktivierung der Lufträume.
-- Hinweis auf neue App-Version, Datenstand und Ablauf der Karte (ab 18.03.2027).
+- Karte Raum Zürich 1:250'000 (skyguide): nicht frei, vom Besitzer am 30.12.2026 zurückgestellt.
+- Bei neuer ICAO-Karte (ab 18.03.2027): Kacheln, `KST`, Lufträume, Platzhöhen und Hindernisse erneuern. Die App weist ab dann auf der Karte darauf hin.
 - Code in Module aufteilen und lesbar machen, Planung in einen Web Worker.
 
 ## Bekannte Schwächen der Rechnung
