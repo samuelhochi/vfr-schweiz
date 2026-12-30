@@ -59,6 +59,12 @@ try:
     d.value.save_as(W+'/l.csv');ok('Tabelle für Excel',open(W+'/l.csv',encoding='utf-8-sig').read().count('\n')==4)
     go('G');g.click('#llist .lg');g.click('#ldel');g.click('#ldel');ok('gelöscht',g.locator('#llist .lg').count()==2);g.click('.mi[data-go=U]');g.set_input_files('#limp',L);g.wait_for_timeout(200);ok('alte Sicherung holt Gelöschtes nicht zurück','schon vorhanden' in T('#lmsg'))
     g.evaluate("localStorage.removeItem('vfrL')");g.set_input_files('#limp',L);g.wait_for_timeout(200);ok('auf neuem Gerät geladen','4 Einträge' in T('#lmsg'));g.set_input_files('#limp',W+'/b.json');g.wait_for_timeout(200);ok('falsche Sicherung abgelehnt','keine Logbuch' in T('#lmsg') and g.evaluate("JSON.parse(localStorage.vfrL).length")==4)
+    # Simulatorflüge aus einer Importdatei, erfundene Daten
+    import json;SE=[{'id':f'msfstest{i:03}','u':1700000000000,'m':'sim','d':f'2025-0{1+i//10}-{10+i%10}','type':'Testflugzeug','from':'LSZK','to':'LSZK','t1':'10:00','t2':'10:01','min':1,'sec':80,'ldg':2,'st':0,'ldn':1,'nm2':1,'nsec':40} for i in range(30)]
+    dop=dict(SE[0],id='anderekennung');imp2=lambda n,L:(open(W+n,'w').write(json.dumps({'format':'vfr-logbuch','version':1,'entries':L})),g.set_input_files('#limp',W+n),g.wait_for_timeout(250))
+    imp2('/s.json',SE+[dop]);ok('Simulatorflüge geladen, Doppelter erkannt','30 Einträge übernommen, 1 waren schon' in T('#lmsg'));imp2('/s.json',SE+[dop]);ok('zweites Laden verdoppelt nichts','schon vorhanden' in T('#lmsg') and 'übernommen' not in T('#lmsg'))
+    go('G');g.check('[name=lm][value=sim]');ok('Sekunden genau summiert','1:40' in T('#lsum') and 'nachts 0:20' in T('#lsum'));g.fill('#lq','testflug 2025-01');ok('Logbuch durchsuchen',g.locator('#llist .lg').count()==10 and '0:13' in T('#lsum'));g.fill('#lq','')
+    g.click('#llist .lg >> nth=1');ok('importierter Flug lässt sich öffnen',g.input_value('[name=nm2]')=='1');g.fill('[name=note]','x');save();ok('Bearbeiten behält die genaue Zeit','1:40' in T('#lsum'))
     g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(1500);s.kill();s.wait()
     g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('#chips .chip',timeout=20000);ok('offline gestartet','NM' in T('#sum'));ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Karte antippen führt weiter',g.locator('.stop').count()>2 or g.is_visible('#secX'))
     zu=[]
