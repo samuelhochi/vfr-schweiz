@@ -18,6 +18,7 @@ Prototyp, nicht abgenommen. «Geprüft» heisst: automatisch in Chrome auf einem
 | Luftraumdatei des SHV laden (Sperr- und Gefahrengebiete) | Test mit der Datei vom 30.12.2026: 65 Gebiete gelesen, falsche Datei abgelehnt |
 | Flugzeugprofile (leer, Werte trägt der Besitzer ein), Mindest-Treibstoff mit 30 min Reserve | Browsertest |
 | Start mit leerer Karte, Route neu erstellen, öffnen, speichern, schliessen mit Nachfrage | Browsertest und Sichtkontrolle |
+| Flugzeug-Datenbank mit Mustern, Kennungen und PDF (Handbuch, Checklisten, Wägebericht), Muster im Abgleich | Browsertest. Von Hand mit einer PDF von 123 MB und 400 Seiten, auch offline, nur in Chrome |
 | Eigene Höhen an Zwischenpunkten, feste Platzhöhen, Vorschlag bei zu wenig Abstand, zu steiler Steigflug, Routen aus älteren Versionen | Browsertest |
 | Routen benennen, kopieren, als Datei sichern und laden | Browsertest, auch mit beschädigter Datei |
 | Checkliste je Route, beginnt nach Änderungen neu. Übersicht der Daten auf dem Gerät | Browsertest |
