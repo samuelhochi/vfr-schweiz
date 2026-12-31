@@ -28,9 +28,12 @@ field(ft){return Math.max(0,Math.min(this.N-1,Math.ceil((ft+1000-this.L0)/500)))
 plan(a,b,maxFt,endAlt){const W=this.W,N=this.N,S=this.idx(a.e,a.o),Z=this.idx(b.e,b.o);if(S<0||Z<0)return null;
 const top=Math.min(N-1,Math.floor((maxFt-this.L0)/500)),ls=Math.min(top,a.gate?Math.max(0,Math.round((a.alt-this.L0)/500)):this.field(a.ft)),lz=Math.min(top,endAlt?Math.max(0,Math.round((endAlt-this.L0)/500)):this.field(b.ft)),n=W*this.H*N;
 const near=i=>{const[x,y]=this.xy(i);return Math.min(a.gate?1e9:Math.hypot(x-a.e,y-a.o),b.gate?1e9:Math.hypot(x-b.e,y-b.o))<4500};
-const free=(i,h)=>this.haz[i]>0&&h>=this.haz[i]+(near(i)?300:1000);
+// Vorgeschriebener Anflugpunkt mit fester Höhe (endAlt): bis 1.5 km darum genügen 500 ft, sonst wäre er nie erreichbar. Den Abstand meldet die Prüfung trotzdem.
+const at=i=>{if(!endAlt)return false;const[x,y]=this.xy(i);return Math.hypot(x-b.e,y-b.o)<1500},free=(i,h)=>this.haz[i]>0&&h>=this.haz[i]+(near(i)?300:at(i)?500:1000);
 // Schnelltest: Ist das Ziel auf der höchsten erlaubten Höhe überhaupt erreichbar?
 const seen=new Uint8Array(W*this.H),Q=[S];seen[S]=1;while(Q.length&&!seen[Z]){const i=Q.pop(),c=i%W,r=Math.floor(i/W);for(let y=Math.max(0,r-1);y<=Math.min(this.H-1,r+1);y++)for(let x=Math.max(0,c-1);x<=Math.min(W-1,c+1);x++){const j=y*W+x;if(!seen[j]&&free(j,this.alt(top))){seen[j]=1;Q.push(j)}}}if(!seen[Z])return null;
+// Zweiter Schnelltest rückwärts vom Ziel auf seiner Höhe: Ist es rundherum eingeschlossen, gibt es keinen Weg.
+if(endAlt){const seen=new Set([Z*N+lz]),Q=[Z*N+lz];if(!free(Z,this.alt(lz)))return null;while(Q.length&&seen.size<4000){const u=Q.pop(),i=Math.floor(u/N),l=u%N,c=i%W,r=Math.floor(i/W);if(i===S)break;for(let y=Math.max(0,r-2);y<=Math.min(this.H-1,r+2);y++)for(let x=Math.max(0,c-2);x<=Math.min(W-1,c+2);x++)for(const m of[l-1,l,l+1]){const v=(y*W+x)*N+m;if(m<0||m>top||seen.has(v)||!free(y*W+x,this.alt(m)))continue;seen.add(v);Q.push(v)}}if(!Q.length&&seen.size<4000&&!seen.has(S*N+ls))return null}
 const f=(i,l)=>(this.out[i]?6:0)+((this.ban[i]>>l&1)?60:(this.perm[i]>>l&1)?5:this.alt(l)<this.haz[i]+1500?1.1:1);
 const cost=new Float32Array(n).fill(Infinity),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),zc=Z%W,zr=Math.floor(Z/W),H=[],
 push=(p,v)=>{let i=H.length;H.push([p,v]);while(i){const q=i-1>>1;if(H[q][0]<=p)break;H[i]=H[q];i=q}H[i]=[p,v]},

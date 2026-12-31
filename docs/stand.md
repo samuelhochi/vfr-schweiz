@@ -1,4 +1,4 @@
-# Stand am 31.12.2026 (Version 31-24)
+# Stand am 31.12.2026 (Version 31-25)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -38,6 +38,10 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Daten bleiben bei Aktualisierung erhalten | Einmaliger Test in Chrome: von allen 17 früheren Versionen auf 30-19, nicht auf iPhone |
 | Höhenprofil grösser, drei Stufen, verschieben, antippen | Browsertest und Sichtkontrolle |
 | Höhenschilder nur auf der Seite Höhe. PDF-Karte mit dicker Linie, Abständen in Farbe, Ortschaft und Höhe je Punkt, Seite 1 ICAO, Seite 2 Landeskarte farbig (mit Internet), ab Seite 3 Höhenprofil und Angaben. Höhen nur bei «Höhe» einstellbar | Browsertest und Sichtkontrolle |
+| Anzeige auf der Karte: Ortschaften, Höhen und Kurs wählbar | Browsertest |
+| Platzrunde: 2 min je Flugplatz mit Start oder Landung in der Flugzeit | Browsertest |
+| Lufträume: durchflogen, unterflogen, überflogen. Route im Luftraum blau mit Grün, Orange oder Schwarz | Browsertest und Sichtkontrolle |
+| Art der Route: Strecke, Rundkurs, Hin und zurück | Browsertest |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 
@@ -68,6 +72,6 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 - **Ausland:** Lufträume und Hindernisse fehlen. Solche Strecken gelten als nicht geprüft. Die Planung meidet das Ausland, verbietet es aber nicht.
 - **Start und Landung:** Die ersten 2 NM und letzten 1.5 NM sind vom Abstandswert ausgenommen. Kollisionen mit dem Gelände werden ab 0.5 NM gemeldet.
 - **Steigflug:** höchstens 10 % über Grund bei 70 kt und Windstille = 709 ft/min (Angabe des Piloten, kein Handbuchwert), Reiseflug 90 kt und Sinkrate 500 ft/min sind Annahmen. Unabhängig von Höhe, Wärme und Beladung. Die Prüfung meldet, wenn der Abstand mit 30 % weniger Steigleistung nicht reicht. Reicht das nicht, verlangt die App, zuerst beim Platz zu steigen. Ob dort Platzrunde und Luftraum das zulassen, prüft sie nicht. Gesunken wird möglichst spät vor dem nächsten Punkt. Reicht die Strecke zum Ziel nicht, zeigt die App, wie hoch du über dem Platz ankommst.
-- **Luftraum:** FL gilt als Hundert Fuss, ohne QNH. Die amtlichen Daten enthalten Grenzen, aber keine Klasse und keine Zeiten. Freigabepflichtig gelten vereinfacht alle CTR, TMA, CTA und AWY.
+- **Luftraum:** FL gilt als Hundert Fuss, ohne QNH. Der Luftraum C ab FL 100 (Mittelland, Jura) und FL 130 oder 150 (Alpen, Stand 2022, Quelle DHV) fehlt in den Daten, die Prüfung weist ab 10000 ft darauf hin. Die amtlichen Daten enthalten Grenzen, aber keine Klasse und keine Zeiten. Freigabepflichtig gelten vereinfacht alle CTR, TMA, CTA und AWY.
 - **Reiseflughöhe:** Die Planung achtet noch nicht auf die Halbkreisregel, die Prüfung meldet Abweichungen.
 - **Missweisung:** lineare Näherung für Januar 2027.
