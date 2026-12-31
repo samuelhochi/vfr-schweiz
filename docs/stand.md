@@ -1,4 +1,4 @@
-# Stand am 31.12.2026 (Version 31-22)
+# Stand am 31.12.2026 (Version 31-23)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -37,6 +37,7 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Interne Sicherung je Tag, Fehlendes wird beim Start zurückgeholt | Browsertest |
 | Daten bleiben bei Aktualisierung erhalten | Einmaliger Test in Chrome: von allen 17 früheren Versionen auf 30-19, nicht auf iPhone |
 | Höhenprofil grösser, drei Stufen, verschieben, antippen | Browsertest und Sichtkontrolle |
+| Höhenschilder nur auf der Seite Höhe. PDF-Karte mit dicker Linie, Abständen in Farbe, Ortschaft und Höhe je Punkt, Seite 1 ICAO, Seite 2 Landeskarte farbig (mit Internet), ab Seite 3 Höhenprofil und Angaben. Höhen nur bei «Höhe» einstellbar | Browsertest und Sichtkontrolle |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 
