@@ -1,4 +1,4 @@
-# Stand am 31.12.2026 (Version 31-21)
+# Stand am 31.12.2026 (Version 31-22)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -36,6 +36,7 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Menü «Vorbereitungen» und «Datenbank» mit Logbuch und geplanten Routen, anpassen und löschen | Browsertest |
 | Interne Sicherung je Tag, Fehlendes wird beim Start zurückgeholt | Browsertest |
 | Daten bleiben bei Aktualisierung erhalten | Einmaliger Test in Chrome: von allen 17 früheren Versionen auf 30-19, nicht auf iPhone |
+| Höhenprofil grösser, drei Stufen, verschieben, antippen | Browsertest und Sichtkontrolle |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 
