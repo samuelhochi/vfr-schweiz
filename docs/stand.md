@@ -1,4 +1,4 @@
-# Stand am 31.12.2026 (Version 31-26)
+# Stand am 31.12.2026 (Version 31-27)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -43,6 +43,7 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Lufträume: durchflogen, unterflogen, überflogen. Route im Luftraum blau mit Grün, Orange oder Schwarz | Browsertest und Sichtkontrolle |
 | Art der Route: Strecke, Rundkurs, Hin und zurück | Browsertest |
 | Sichtanflugkarten einlesen: PDF oder ZIP, Platz und Ausgabe automatisch erkannt, Vergleich mit der Checkliste 13/26 für 23 Plätze im Umkreis von 100 km | Browsertest mit selbst erzeugten PDF. Nicht mit einer echten VAC aus dem eVFR Manual |
+- Flugplatzinfo AD INFO (amtlicher Name laut VFR Manual, Checkliste): eigener Bereich und Fach je Flugplatz. PDF oder ZIP einlesen, Stand je Blatt (1/2, 3/4) mit der Checkliste 13/26 verglichen, fehlende Blätter werden genannt. Mit 15 echten AD INFO und 15 echten VAC geprüft. Die PDF gehören skyguide und kommen nie ins Repository.
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 
