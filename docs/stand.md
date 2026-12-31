@@ -1,4 +1,4 @@
-# Stand am 31.12.2026 (Version 31-20)
+# Stand am 31.12.2026 (Version 31-21)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -33,7 +33,7 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Hinweis «Neue Version geladen» mit Neustart, Versionsanzeige unter «Über die App» | Browsertest, dazu einmal mit echtem Versionswechsel |
 | Kartenwahl oben rechts: ICAO oder swisstopo (Landeskarte farbig, grau, Luftbild, Relief), Route auf allen Karten | Browsertest mit nachgestellten Kacheln, Sichtkontrolle mit echten |
 | Stempeluhr und Eintrag auf einer Seite, Zuordnen zu Route oder Flug | Browsertest |
-| Datenbank mit Logbuch und geplanten Routen, anpassen und löschen | Browsertest |
+| Menü «Vorbereitungen» und «Datenbank» mit Logbuch und geplanten Routen, anpassen und löschen | Browsertest |
 | Interne Sicherung je Tag, Fehlendes wird beim Start zurückgeholt | Browsertest |
 | Daten bleiben bei Aktualisierung erhalten | Einmaliger Test in Chrome: von allen 17 früheren Versionen auf 30-19, nicht auf iPhone |
 | Offline-Start | Browsertest ohne Server |
