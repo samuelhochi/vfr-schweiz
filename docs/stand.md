@@ -1,8 +1,8 @@
-# Stand am 30.12.2026 (Version 30-19)
+# Stand am 31.12.2026 (Version 31-20)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
-«Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Jede Version wurde nach dem Hochladen auch unter Windows in Edge angeschaut. Auf dem iPhone hat der Besitzer eine frühere Version vom 30.12.2026 ausprobiert, auch im Flugmodus. Seither geänderte Teile sind dort nicht geprüft: Aufteilung mit halbem Bildschirm Karte, Tastatur, neues Menü, Hinweis auf neue Version.
+«Geprüft» heisst: automatisch in Chrome auf einem Linux-Rechner, in Desktop- und Handy-Grösse. Jede Version wurde nach dem Hochladen auch unter Windows in Edge angeschaut. Auf dem iPhone hat der Besitzer eine frühere Version vom 30.12.2026 ausprobiert, auch im Flugmodus. Seither geänderte Teile sind dort nicht geprüft: Aufteilung mit halbem Bildschirm Karte, Tastatur, neues Menü, Hinweis auf neue Version, Kartenwahl, Stempeluhr, Datenbank.
 
 ## Gebaut und geprüft
 
@@ -31,6 +31,11 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Abgleich Handy und PC: ZIP oder JSON, Vorschau, Zusammenführen, Rückgängig | Browsertest mit zwei getrennten Profilen. Teilen-Menü auf dem iPhone nie ausgeführt |
 | Menü in Gruppen mit Symbolen, Seiten «Luftfahrtkarte ICAO» (Kartenstand, Online-Vergleich) und «Sichtanflugkarten VAC» | Browsertest und Sichtkontrolle aller Seiten |
 | Hinweis «Neue Version geladen» mit Neustart, Versionsanzeige unter «Über die App» | Browsertest, dazu einmal mit echtem Versionswechsel |
+| Kartenwahl oben rechts: ICAO oder swisstopo (Landeskarte farbig, grau, Luftbild, Relief), Route auf allen Karten | Browsertest mit nachgestellten Kacheln, Sichtkontrolle mit echten |
+| Stempeluhr und Eintrag auf einer Seite, Zuordnen zu Route oder Flug | Browsertest |
+| Datenbank mit Logbuch und geplanten Routen, anpassen und löschen | Browsertest |
+| Interne Sicherung je Tag, Fehlendes wird beim Start zurückgeholt | Browsertest |
+| Daten bleiben bei Aktualisierung erhalten | Einmaliger Test in Chrome: von allen 17 früheren Versionen auf 30-19, nicht auf iPhone |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 

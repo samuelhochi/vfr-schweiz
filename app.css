@@ -126,3 +126,15 @@ nav button{font-weight:500}#pill>b{font-weight:650}
 #lq:not([hidden]){margin-bottom:10px}
 .alt input.vs{font-weight:500;color:var(--soft)}.stop .fx{width:74px}.stop small{margin-right:6px}#stops .stop:has(+.s){border-bottom:0}#upd .note{display:flex;align-items:center;gap:10px}#upd button{min-height:36px;color:var(--red)}
 .flying #upd{display:none}
+/* Kartenwahl oben rechts */
+#kw{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:2}#kb{display:flex;align-items:center;gap:6px;min-height:46px;border:0;border-radius:14px;padding:4px 12px 4px 10px;box-shadow:0 2px 12px #0003;font-weight:600;font-size:14px}#kb svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#kl{width:224px;background:#fff;border-radius:14px;box-shadow:0 4px 20px #0004;padding:6px;pointer-events:auto}#kl button{display:flex;align-items:center;width:100%;border:0;border-radius:10px;font-weight:500;text-align:left}#kl button[aria-pressed=true]{background:#fdecef;color:var(--red);font-weight:600}#kl button[aria-pressed=true]::after{content:"✓";margin-left:auto}#kl small{display:block;margin:6px 12px 2px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+#rbar{max-width:min(100% - 132px,520px)}#tchip,#upd,#msg,#chips{max-width:calc(100% - 132px)}
+/* Datenbank: Register und Listen mit Papierkorb */
+.dbt{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid #d9d4d4}.dbt button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--soft);font-weight:500}.dbt button[aria-pressed=true]{background:none;color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.grp{background:#fff;border-radius:12px;overflow:hidden;margin:0 0 12px}#sb .rt .mi{border-radius:0;margin:0;background:none}#sb .rt .mi::after{display:none}.trash{flex:none;width:46px;padding:0;border:0;border-radius:0;background:none;color:var(--soft);display:flex;align-items:center;justify-content:center}.trash svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.trash:hover{color:var(--red)}
+#ask2{border:0;border-radius:16px;padding:20px;width:min(92vw,360px);box-shadow:0 8px 40px #0006;color:var(--ink)}#ask2::backdrop{background:#0006}#ask2 p{font-weight:600;font-size:18px;margin:0 0 6px;overflow-wrap:anywhere}
+/* Stempeluhr und Eintrag */
+#lfl{border:0;margin:0 0 12px;padding:4px 12px 8px;background:#fff;border-radius:12px}#lfl legend{float:left;width:100%;padding:8px 0;font-weight:600}#lfl legend+*{clear:both}#lfl .seg{margin:4px 0 8px}.ck{margin:0 0 6px}#clk .row{margin:8px 0}#clk .s{text-align:center;margin:0 0 12px}#clk .row button{min-height:52px}
+.zp [data-rest]{flex:none;min-width:58px;min-height:40px;padding:4px 8px;color:var(--red);font-size:15px}.zp input{width:72px}
+@media(max-width:700px){body:not(.noroute):not(.flying) #kw{top:50px}#rbar{max-width:none}#kb{min-height:40px}.kb:not(.noroute) #kw{top:0}}
