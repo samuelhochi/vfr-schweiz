@@ -1,0 +1,312 @@
+{
+ "checklist": {
+  "edition": "13/26",
+  "from": "2026-12-24",
+  "next": "2027-01-21",
+  "src": "https://www.skybriefing.com/evfr-manual-gen",
+  "checked": "2026-12-31"
+ },
+ "radiusKm": 100,
+ "home": "LSZK",
+ "airfields": [
+  {
+   "i": "LSZK",
+   "n": "Speck-Fehraltorf",
+   "km": 0.0,
+   "sheet": "VAC 31",
+   "amdt": "11/26",
+   "from": "2026-10-29",
+   "op": {
+    "page": "https://www.fgzo.ch/informationen-fuer-piloten.php",
+    "file": "https://www.fgzo.ch/pdf/LS_ADINFO_0000_LSZK_VAC.pdf",
+    "sheet": "VAC 29",
+    "amdt": "04/26",
+    "from": "2026-04-16",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSPH",
+   "n": "Winterthur",
+   "km": 15.4,
+   "sheet": "VAC 22",
+   "amdt": "12/26",
+   "from": "2026-11-26"
+  },
+  {
+   "i": "LSZH",
+   "n": "Zürich",
+   "km": 18.2,
+   "sheet": "VAC 63",
+   "amdt": "13/26",
+   "from": "2026-12-24"
+  },
+  {
+   "i": "LSPV",
+   "n": "Wangen-Lachen",
+   "km": 20.8,
+   "sheet": "VAC 21",
+   "amdt": "08/26",
+   "from": "2026-08-06",
+   "op": {
+    "page": "https://www.flugplatzwangen.ch/flugplatz/aerodrome-info/",
+    "file": "https://www.flugplatzwangen.ch/wp-content/uploads/LSPV_VAC_Chart.pdf",
+    "sheet": "VAC 13",
+    "amdt": "01/21",
+    "from": "2021-01-28",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSZN",
+   "n": "Hausen am Albis",
+   "km": 23.9,
+   "sheet": "VAC 20",
+   "amdt": "11/26",
+   "from": "2026-10-29",
+   "op": {
+    "page": "https://pilots.fgho.ch/de/fuer-piloten",
+    "file": "https://pilots.fgho.ch/media/files/VAC%202025.pdf",
+    "sheet": "",
+    "amdt": "",
+    "from": "",
+    "state": "unread",
+    "note": "Dateiname «VAC 2025», Stempel nicht lesbar. Wahrscheinlich veraltet."
+   }
+  },
+  {
+   "i": "LSZT",
+   "n": "Lommis",
+   "km": 24.8,
+   "sheet": "VAC 23",
+   "amdt": "05/26",
+   "from": "2026-05-14",
+   "op": {
+    "page": "https://www.mfgt.ch/flugplatz/infos-piloten/procedures/",
+    "file": "https://drive.google.com/file/d/1ybbobkV3Fh9iPs_A856jydp1ahzxdYcn/view?usp=sharing",
+    "sheet": "",
+    "amdt": "",
+    "from": "",
+    "state": "unread",
+    "note": "Dateiname «LSZT_VAC_0526» passt zur aktuellen Ausgabe 05/26. Datei selbst nicht gelesen."
+   }
+  },
+  {
+   "i": "LSPA",
+   "n": "Amlikon",
+   "km": 31.0,
+   "sheet": "VAC 20",
+   "amdt": "03/26",
+   "from": "2026-03-19",
+   "op": {
+    "page": "https://www.cumulus-segelflug.ch/flugplatz/",
+    "file": "https://www.cumulus-segelflug.ch/wp-content/uploads/2018/02/LS_ADINFO_0000_LSPA_VAC.pdf",
+    "sheet": "VAC 17",
+    "amdt": "09/24",
+    "from": "2024-09-05",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSZX",
+   "n": "Schänis",
+   "km": 31.2,
+   "sheet": "VAC 19",
+   "amdt": "11/26",
+   "from": "2026-10-29",
+   "op": {
+    "page": "https://flugplatz-schaenis.ch/piloten",
+    "file": "https://flugplatz-schaenis.ch/media/attachments/2026/03/21/lszx_vac.pdf",
+    "sheet": "VAC 16",
+    "amdt": "03/26",
+    "from": "2026-03-19",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSZU",
+   "n": "Buttwil",
+   "km": 36.6,
+   "sheet": "VAC 23",
+   "amdt": "03/26",
+   "from": "2026-03-19"
+  },
+  {
+   "i": "LSPF",
+   "n": "Schaffhausen",
+   "km": 39.0,
+   "sheet": "VAC 16",
+   "amdt": "03/26",
+   "from": "2026-03-19",
+   "op": {
+    "page": "https://schmerlat.ch/aerodrome-info/",
+    "file": "https://schmerlat.ch/wp-content/uploads/LS_ADINFO_0000_LSPF_VAC-1.pdf",
+    "sheet": "VAC 14",
+    "amdt": "03/25",
+    "from": "2025-03-20",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSZF",
+   "n": "Birrfeld",
+   "km": 40.2,
+   "sheet": "VAC 34",
+   "amdt": "11/26",
+   "from": "2026-10-29",
+   "op": {
+    "page": "https://birrfeld.ch/pilotendashboard/",
+    "file": "https://birrfeld.ch/wp-content/uploads/2025/11/LSZF-VAC.pdf",
+    "sheet": "",
+    "amdt": "",
+    "from": "",
+    "state": "old",
+    "note": "2025 hochgeladen, also älter als die aktuelle Ausgabe. Stempel nicht lesbar."
+   }
+  },
+  {
+   "i": "LSZM",
+   "n": "Mollis",
+   "km": 40.4,
+   "sheet": "VAC 15",
+   "amdt": "13/26",
+   "from": "2026-12-24"
+  },
+  {
+   "i": "LSZV",
+   "n": "Sitterdorf",
+   "km": 40.9,
+   "sheet": "VAC 23",
+   "amdt": "10/26",
+   "from": "2026-10-01",
+   "op": {
+    "page": "https://www.erlebnisflugplatz.ch/deu/aip_lszv.shtml",
+    "file": "https://www.erlebnisflugplatz.ch/files/VAC_LSZV_19032026.pdf",
+    "sheet": "VAC 21",
+    "amdt": "03/26",
+    "from": "2026-03-19",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSZO",
+   "n": "Luzern-Beromünster",
+   "km": 46.7,
+   "sheet": "VAC 24",
+   "amdt": "12/26",
+   "from": "2026-11-26"
+  },
+  {
+   "i": "LSZC",
+   "n": "Buochs",
+   "km": 52.4,
+   "sheet": "VAC 41",
+   "amdt": "13/26",
+   "from": "2026-12-24",
+   "op": {
+    "page": "https://airportbuochs.ch/operation",
+    "file": "https://airportbuochs.ch/wp/Documents/LS_ADINFO_0000_LSZC_VAC.pdf",
+    "sheet": "VAC 36",
+    "amdt": "07/26",
+    "from": "2026-07-09",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSPN",
+   "n": "Triengen",
+   "km": 54.0,
+   "sheet": "VAC 20",
+   "amdt": "03/26",
+   "from": "2026-03-19"
+  },
+  {
+   "i": "LSZR",
+   "n": "St. Gallen-Altenrhein",
+   "km": 61.9,
+   "sheet": "VAC 47",
+   "amdt": "11/26",
+   "from": "2026-10-29"
+  },
+  {
+   "i": "LSZI",
+   "n": "Fricktal-Schupfart",
+   "km": 62.7,
+   "sheet": "VAC 21",
+   "amdt": "03/26",
+   "from": "2026-03-19"
+  },
+  {
+   "i": "LSPO",
+   "n": "Olten",
+   "km": 66.1,
+   "sheet": "VAC 14",
+   "amdt": "10/26",
+   "from": "2026-10-01",
+   "op": {
+    "page": "https://www.sgolten.ch/fliegen-lernen/flugplatz/",
+    "file": "https://www.sgolten.ch/wp-content/uploads/2023/04/LS_ADINFO_0000_LSPO_VAC.pdf",
+    "sheet": "VAC 6",
+    "amdt": "04/23",
+    "from": "2023-04-20",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSZE",
+   "n": "Bad Ragaz",
+   "km": 68.0,
+   "sheet": "VAC 22",
+   "amdt": "08/26",
+   "from": "2026-08-06",
+   "op": {
+    "page": "https://lsze.ch/anfliegen",
+    "file": "https://lsze.ch/img/vac-lsze-2019.jpg",
+    "sheet": "VAC 13",
+    "amdt": "",
+    "from": "2019-03",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSPL",
+   "n": "Langenthal",
+   "km": 79.8,
+   "sheet": "VAC 22",
+   "amdt": "10/26",
+   "from": "2026-10-01",
+   "op": {
+    "page": "https://www.lspl.ch/pilots/",
+    "file": "https://www.lspl.ch/wp-content/uploads/2026/05/VAC_LSPL_0326.pdf",
+    "sheet": "VAC 21",
+    "amdt": "03/26",
+    "from": "2026-03-19",
+    "state": "old"
+   }
+  },
+  {
+   "i": "LSPD",
+   "n": "Dittingen",
+   "km": 95.8,
+   "sheet": "VAC 13",
+   "amdt": "10/26",
+   "from": "2026-10-01"
+  },
+  {
+   "i": "LSPM",
+   "n": "Ambrì",
+   "km": 96.2,
+   "sheet": "VAC 19",
+   "amdt": "13/26",
+   "from": "2026-12-24",
+   "op": {
+    "page": "https://www.ambri-airport.com/about",
+    "file": "https://www.ambri-airport.com/_files/ugd/40ebb0_9b947cdf36044642bcd95bafb6dbacb7.pdf",
+    "sheet": "VAC 14",
+    "amdt": "10/24",
+    "from": "2024-10-03",
+    "state": "old"
+   }
+  }
+ ]
+}

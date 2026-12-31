@@ -1,4 +1,4 @@
-# Stand am 31.12.2026 (Version 31-25)
+# Stand am 31.12.2026 (Version 31-26)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -42,6 +42,7 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Platzrunde: 2 min je Flugplatz mit Start oder Landung in der Flugzeit | Browsertest |
 | Lufträume: durchflogen, unterflogen, überflogen. Route im Luftraum blau mit Grün, Orange oder Schwarz | Browsertest und Sichtkontrolle |
 | Art der Route: Strecke, Rundkurs, Hin und zurück | Browsertest |
+| Sichtanflugkarten einlesen: PDF oder ZIP, Platz und Ausgabe automatisch erkannt, Vergleich mit der Checkliste 13/26 für 23 Plätze im Umkreis von 100 km | Browsertest mit selbst erzeugten PDF. Nicht mit einer echten VAC aus dem eVFR Manual |
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 

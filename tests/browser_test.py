@@ -43,6 +43,22 @@ try:
     aw('LSPV');ok('Flugplatz im Rundkurs wird überflogen','Überflug' in st()[3] and ak()=='r');aa(2);ok('Hin und zurück landet dort',ak()=='h' and 'Zwischenlandung' in st()[3] and 'LSZK' in st()[-1] and 'kein Weg' not in at('#rchk'));a1.click('#undo');ok('Rückgängig stellt den Rundkurs her',ak()=='r');aa(2);aa(0);ok('Strecke ohne Rückweg',ak()=='s' and 'LSPV' in st()[-1] and len(st())==4)
     aa(2);a1.click('#rsave');a1.reload();a1.wait_for_selector('#start');a1.click('#start [data-go=N]');a1.locator('#routes [data-r]',has_text='Einsiedeln').click();ok('Art bleibt gespeichert',ak()=='h' and not a1.is_visible('#rsave'))
     a1.click('#chips [data-go=L]');ok('Lufträume durchflogen und unterflogen','Durchflogen (1)' in at('#chk') and 'CTR DUEBENDORF' in at('#chk') and ' und ' in at('#chk .note') and 'Unterflogen' in at('#chk') and 'ft darunter' in at('#chk'));ok('Route im Luftraum blau und grün',a1.locator('#map path[stroke="#1a56ff"]').count()>0 and a1.locator('#map path[stroke="#19c24a"][stroke-dasharray]').count()>0);a1.context.close()
+    # Sichtanflugkarten einlesen: erfundene Seiten im Muster des VFR Manual
+    import json as js,zipfile as zf
+    def vp(L):
+        o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count %d/Kids[%s]>>'%(len(L),' '.join(f'{4+2*i} 0 R' for i in range(len(L)))),'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>']
+        for i,t in enumerate(L):st='BT /F1 9 Tf 20 500 Td (%s) Tj ET'%t;o+=['<</Type/Page/Parent 2 0 R/MediaBox[0 0 420 595]/Resources<</Font<</F1 3 0 R>>>>/Contents %d 0 R>>'%(5+2*i),'<</Length %d>>stream\n%s\nendstream'%(len(st),st)]
+        b_=b'%PDF-1.4\n';x_=[]
+        for i,q in enumerate(o):x_.append(len(b_));b_+=('%d 0 obj%s endobj\n'%(i+1,q)).encode()
+        p_=len(b_);return b_+('xref\n0 %d\n0000000000 65535 f \n'%(len(o)+1)+''.join('%010d 00000 n \n'%v for v in x_)+'trailer<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF'%(len(o)+1,p_)).encode()
+    SK='TEST SKYGUIDE, CH-8602 WANGEN ';vj=js.load(open('data/vac.json'));vj['checklist']['next']='2099-01-01'
+    vc=b.new_context(viewport={'width':402,'height':874},service_workers='block');v1=vc.new_page();v1.set_default_timeout(15000);v1.route('**/data/vac.json',lambda r:r.fulfill(json=vj));v1.goto(g.url);v1.wait_for_selector('#start')
+    vv=lambda:(v1.wait_for_selector('#start'),v1.click('[data-tab=M]'),v1.click('#secM [data-go=B]'),v1.wait_for_selector('#vlist [data-vac]'));vt=lambda s:v1.locator(s).text_content();vr=lambda f,w:(v1.set_input_files('#vin',f),v1.wait_for_function("w=>document.querySelector('#vmsg').textContent.includes(w)",arg=w),v1.wait_for_timeout(200));vv()
+    open(W+'/man.pdf','wb').write(vp(['Verzeichnis',SK+'LSZK VAC 29 04/26 APR 16',SK+'LSPV VAC 21 08/26 AUG 06',SK+'LSZH CTR VAC 63 13/26 DEC 24',SK+'LSZT VAC 23 05/26 MAY 14 06/26 JUN 11',SK+'LSZK VAC 31 11/26 OCT 29 LSZT VAC 23']));open(W+'/fremd.pdf','wb').write(vp(['LSZN VAC 20 11/26 OCT 29']))
+    vr([W+'/man.pdf',W+'/fremd.pdf'],'4 Karten eingelesen');ok('Karten erkannt, unsichere gemeldet','2 aktuell' in vt('#vmsg') and 'LSZK (veraltet)' in vt('#vmsg') and 'LSZT (nicht geprüft, Ausgabe nicht lesbar)' in vt('#vmsg') and 'fremd.pdf' in vt('#vmsg') and '2 von 23' in vt('#vlist'))
+    open(W+'/k.pdf','wb').write(vp([SK+'LSZK VAC 31 11/26 OCT 29']));z_=zf.ZipFile(W+'/k.zip','w',zf.ZIP_DEFLATED);z_.write(W+'/k.pdf','vac/LSZK.pdf');z_.close();vr([W+'/k.zip'],'1 Karte eingelesen, 1 aktuell');ok('Neue Ausgabe aus der ZIP ersetzt die alte','LSZK Speck-Fehraltorf' in vt('#vlist') and '3 von 23' in vt('#vlist'));vr([W+'/man.pdf'],'4 Karten') if False else None
+    v1.click('#vlist [data-vac=LSPV]');v1.click('#cards [data-open]');v1.wait_for_selector('#view:not([hidden]) canvas');ok('Karte öffnet auf der richtigen Seite',v1.input_value('#pgn')=='3' and 'Aktuell laut Checkliste' in vt('#vt'));v1.click('#vc');ok('Betreiberkopie als veraltet gekennzeichnet','VAC 13' in vt('#det') and 'Veraltet' in vt('#det'))
+    vj['checklist']['next']='2026-12-30';v1.reload();vv();ok('abgelaufene Checkliste: keine Karte gilt als aktuell','0 von 23' in vt('#vlist') and 'neue Ausgabe' in vt('#vlist'));vc.close()
     # Bericht mit und ohne swisstopo: Seite 2 ist die Landeskarte, sonst ein Hinweis
     PN=bytes.fromhex('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360f8cfc0000003010100c9fe92ef0000000049454e44ae426082');pt=lambda n:g.evaluate("async n=>{const doc=await pdfjsLib.getDocument({data:await window.__pdf.arrayBuffer()}).promise,p=await doc.getPage(n);return doc.numPages+'|'+(await p.getTextContent()).items.map(x=>x.str).join(' ')}",n)
     WU='https://wmts.geo.admin.ch/**';c.route(WU,lambda r:r.abort());g.click('#pdf');g.wait_for_selector('#view:not([hidden]) canvas',timeout=40000);p2=pt(2);ok('PDF ohne swisstopo sagt es',"Sie braucht Internet" in p2 and 'Höhenprofil' in p2);g.click('#vc');c.unroute(WU)
@@ -54,7 +70,7 @@ try:
     open(W+'/x.pdf','w').write('kein pdf')
     def imp(x):
         g.set_input_files('[name=file]',x);g.fill('[name=sheet]','TEST');g.fill('[name=amdt]','1');g.fill('#fi [name=from]','2026-01-01');g.click('#fi button');g.wait_for_timeout(500)
-    imp(W+'/x.pdf');ok('falsche PDF abgelehnt','keine PDF' in T('#im'));imp(f);ok('PDF importiert, Status ungeprüft','Nicht geprüft' in T('#cards'))
+    imp(W+'/x.pdf');ok('falsche PDF abgelehnt','keine PDF' in T('#im'));imp(f);ok('PDF importiert, älter als die Checkliste gilt als veraltet','Veraltet' in T('#cards') and 'Aktuell' not in T('#cards'))
     g.click('[data-open]');g.wait_for_selector('#view:not([hidden]) canvas');ok('PDF offen','TEST' in T('#vt'))
     g.click('#vc')
     # Logbuch
@@ -125,7 +141,7 @@ try:
     ok('Luftraum bildet eigene Abschnitte',n1.evaluate("JSON.stringify(bands({S:[[2000,0],[2000,1],[700,1],[300,1],[300,0]].map(([cl,air],i)=>({cl,air,i}))}).map(b=>[b[1],b[2]]))")=='[["",1],["#ffb000",1],["#000000",1]]')
     kd=['2026-03-19'];n1.route('https://data.geo.admin.ch/**',lambda x:x.fulfill(json={'features':[{'properties':{'datetime':kd[0]+'T00:00:00Z'}}]},headers={'access-control-allow-origin':'*'}))
     n1.evaluate("view('M')");n1.click('#secM [data-go=Z]');n1.wait_for_selector('#kchk.ok');ok('Kartenstand beider Karten',all(x in n1.inner_text('#kart') for x in ["1:500'000","1:250'000",'19.03.2026','nicht in der App']) and '1:500' in n1.inner_text('.leaflet-control-attribution'))
-    n1.click('#back');n1.click('#secM [data-go=B]');n1.wait_for_selector('#vacs [data-vac]');n1.screenshot(path='/tmp/vac.png');ok('Sichtanflugkarten VAC der Route',n1.inner_text('#pt')=='Sichtanflugkarten VAC' and n1.locator('#vacs [data-vac]').count()==2 and 'nicht gespeichert' in n1.inner_text('#vacs'));n1.click('#vacs [data-vac=LSZM]');ok('VAC führt zum Flugplatz',n1.is_visible('#secX'))
+    n1.click('#back');n1.click('#secM [data-go=B]');n1.wait_for_selector('#vlist [data-vac]');n1.screenshot(path='/tmp/vac.png');ok('Sichtanflugkarten VAC der Route',n1.inner_text('#pt')=='Sichtanflugkarten VAC' and n1.locator('#vlist [data-vac]').count()==23 and 'Auf deiner Route' in n1.inner_text('#vlist') and '0 von 23' in n1.inner_text('#vlist'));n1.click('#vlist [data-vac=LSZM]');ok('VAC führt zum Flugplatz',n1.is_visible('#secX'))
     kd[0]='2027-03-18';n1.evaluate("view('Z')");n1.wait_for_selector('#kchk.perm');ok('Hinweis auf neue Kartenausgabe','18.03.2027' in n1.inner_text('#kchk'))
     n1.unroute('https://data.geo.admin.ch/**');n1.route('https://data.geo.admin.ch/**',lambda x:x.abort());n1.evaluate("view('Z')");n1.wait_for_function("document.querySelector('#kchk').textContent.startsWith('Ohne Internet')");n1.screenshot(path='/tmp/kart.png')
     n1.evaluate("view('')");n1.wait_for_timeout(300);xp=n1.evaluate("(()=>{const b=document.querySelector('#map').getBoundingClientRect(),q=kt.containerPointToLatLng([110,560]);return{x:b.left+110,y:b.top+560,...en(q)}})()");n1.mouse.click(xp['x'],xp['y']);n1.click('[data-k=p]');n1.wait_for_timeout(300);ok('Neuer Punkt genau an der getippten Stelle, Name der nächsten Ortschaft',n1.evaluate("p=>R().w.some(w=>w.via===1&&Math.hypot(w.e-p.e,w.o-p.o)<2&&w.n===near(p))",xp))

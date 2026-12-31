@@ -143,3 +143,4 @@ nav button{font-weight:500}#pill>b{font-weight:650}
 #al{width:190px}#al[hidden],#kl[hidden]{display:none}.flying #ab,.flying #al{display:none}#map.noort .wp u{display:none}.lbl .kg{color:var(--route)}.wp .mz{white-space:nowrap;border-radius:11px}
 #art{margin:0 0 8px}#art span{font-size:14px;padding:0 4px;text-align:center;line-height:1.15}#art[hidden]{display:none}
 .lg2{background:#fff;border-radius:12px;padding:0 12px;margin:0 0 12px}.lr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.lr:last-child{border:0}.lr b{font-weight:600;overflow-wrap:anywhere}.lr small{grid-column:1/-1;color:var(--soft)}.lf{display:flex;align-items:center;gap:10px;margin:8px 0}.lf i{flex:none;width:54px;height:9px}
+.note.bad button:not(.main){color:#1f1f21}.note.bad small{color:#d8d6d6}
