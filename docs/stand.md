@@ -1,4 +1,4 @@
-# Stand am 01.01.2027 (Version 2027-01-01-1)
+# Stand am 01.01.2027 (Version 2027-01-01-2)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
