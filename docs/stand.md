@@ -1,4 +1,4 @@
-# Stand am 01.01.2027 (Version 2027-01-01-2)
+# Stand am 01.01.2027 (Version 2027-01-01-3)
 
 Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.github.io/vfr-schweiz/ (Push auf main, GitHub Actions, GitHub Pages).
 
@@ -45,7 +45,7 @@ Planungshilfe, von keinem Fluglehrer beurteilt. Online: https://samuelhochi.gith
 | Sichtanflugkarten einlesen: PDF oder ZIP, Platz und Ausgabe automatisch erkannt, Vergleich mit der Checkliste 13/26 für 23 Plätze im Umkreis von 100 km | Browsertest mit selbst erzeugten PDF. Nicht mit einer echten VAC aus dem eVFR Manual |
 - Flugplatzinfo AD INFO (amtlicher Name laut VFR Manual, Checkliste): eigener Bereich und Fach je Flugplatz. PDF oder ZIP einlesen, Stand je Blatt (1/2, 3/4) mit der Checkliste 13/26 verglichen, fehlende Blätter werden genannt. Mit 15 echten AD INFO und 15 echten VAC geprüft. Die PDF gehören skyguide und kommen nie ins Repository.
 - Ein Knopf «PDF hinzufügen» (beim Flugplatz und auf beiden Seiten): erkennt VAC oder AD INFO, Flugplatz und Ausgabe selbst. Nur bei PDF, die sie nicht erkennt, fragt die App nach Flugplatz und Art. Das frühere Formular «PDF von Hand importieren» ist weg, damit importierte PDF bleiben.
-- Live-Verkehr auf der Karte, Knopf unten rechts: Open Glider Network direkt, unvollständig und verzögert, nur zur Information. adsb.fi und adsb.lol sind vorbereitet, brauchen aber einen Zwischenserver (`docs/live-verkehr.md`).
+- Knopf «Flightradar24» unten rechts: öffnet den Live-Verkehr dort beim aktuellen Kartenausschnitt.
 | Offline-Start | Browsertest ohne Server |
 | Datenwerkzeuge `build.py`, `gelaende.py`, `orte.py` | Neu erzeugt, Ergebnis identisch |
 

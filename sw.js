@@ -1,6 +1,6 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden.
 // cache:'reload' holt die Dateien frisch vom Server. Sonst landen bis zu 10 Minuten alte Dateien aus dem Browserspeicher in der neuen Version.
-const VERSION='vfr-2027-01-01-2';
+const VERSION='vfr-2027-01-01-3';
 const FILES=[
  "./",
  "manifest.webmanifest",
