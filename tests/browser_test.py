@@ -71,6 +71,22 @@ try:
     v1.set_input_files('#din',W+'/a4.pdf');v1.wait_for_selector('#dmsg .ask1');ok('PDF ohne Text: kurze Rückfrage, Flugplatz vorgewählt',v1.input_value('#dmsg select')=='LSZK' and v1.locator('#infos [data-open]').count()==1);v1.screenshot(path=W+'/ai3.png');v1.click('#dmsg [data-t="AD INFO"]');v1.wait_for_function("document.querySelectorAll('#infos [data-open]').length===2");ok('danach abgelegt, nicht geprüft','Nicht geprüft' in vt('#infos') and 'Gespeichert bei LSZK' in vt('#dmsg'))
     v1.set_input_files('#din',W+'/a2.pdf');v1.wait_for_function("document.querySelector('#dmsg').textContent.includes('Abgelegt bei: LSPV')");ok('Fremde AD INFO landet beim richtigen Platz',v1.locator('#infos [data-open]').count()==2);v1.set_input_files('#din',W+'/k.pdf');v1.wait_for_function("document.querySelector('#dmsg').textContent.includes('1 Karte eingelesen')");ok('Derselbe Knopf nimmt die VAC',v1.locator('#cards [data-open]').count()==1 and v1.locator('#idt').count()==0)
     vj['checklist']['next']='2026-12-30';v1.reload();vv();ok('abgelaufene Checkliste: keine Karte gilt als aktuell','0 von 23' in vt('#vlist') and 'neue Ausgabe' in vt('#vlist'));vc.close()
+    # Live-Verkehr mit erfundenen Daten im Format von live.glidernet.org
+    lx=b.new_context(viewport={'width':402,'height':874},service_workers='block');l1=lx.new_page();l1.set_default_timeout(10000);l1.on('pageerror',lambda e:E.append(str(e)));LM={'t':'','n':0,'u':''}
+    def lf(r):
+        LM['n']+=1;LM['u']=r.request.url
+        r.abort() if LM['t'] is None else r.fulfill(body='<?xml version="1.0"?><markers>'+LM['t']+'</markers>',content_type='text/xml')
+    lx.route('https://live.glidernet.org/**',lf);l1.goto('http://localhost:8130');l1.wait_for_selector('#start');ok('Live-Verkehr ist beim Start aus',LM['n']==0 and not l1.is_visible('#lvchip') and l1.is_visible('#lvb'))
+    am=lambda la,lo,reg,alt,age,tr,v,vs,ty,hx,i:'<m a="%s,%s,XX,%s,%s,12:40:39,%s,%s,%s,%s,%s,TEST,%s,%s"/>'%(la,lo,reg,alt,age,tr,v,vs,ty,hx,i)
+    LM['t']=am(47.40,8.70,'HB-TST',1524,5,90,185.2,2.0,8,'4B0001','a1')+am(47.30,8.80,'a2',1800,40,180,90,0,1,'0','a2')+am(47.35,8.60,'HB-ALT',1500,300,0,100,0,8,'4B0003','a3')+am(47.3763,8.7575,'HB-PRK',536,2,0,0,0,8,'4B0004','a4')+am(47.36,8.75,'FIX',2000,2,0,0,0,15,'0','a5')+'<m a="kaputt"/>'
+    l1.click('#lvb');l1.wait_for_function("document.querySelectorAll('.lv').length===2");lt=l1.inner_text('.leaflet-live-pane');ok('Live: nur frische Flugzeuge in der Luft','HB-TST' in lt and '5000 ft' in lt and 'HB-ALT' not in lt and 'HB-PRK' not in lt and 'FIX' not in lt)
+    ok('Live: Hinweis und Quelle sichtbar','2 Flugzeuge, unvollständig' in l1.inner_text('#lvchip') and 'Open Glider Network' in l1.inner_text('.leaflet-control-attribution'));ok('Live: ältere Meldung blass',l1.locator('.lv.late').count()==1);l1.screenshot(path=W+'/live1.png')
+    import re as rx
+    q=dict(rx.findall(r'([abcde])=([\d.]+)',LM['u']));ok('Live: nur der Kartenausschnitt wird abgefragt',float(q['b'])<=48 and float(q['c'])>=45.6 and float(q['d'])<=10.8 and float(q['e'])>=5.7 and float(q['b'])>47.4>float(q['c']))
+    l1.locator('.lv:not(.late)').click();l1.wait_for_timeout(400);pp=l1.inner_text('.leaflet-popup-content');ok('Live: Angaben zum Flugzeug','HB-TST' in pp and 'Motorflugzeug' in pp and 'ca. 5000 ft, steigt 400 ft/min' in pp and '100 kt, Richtung 090°' in pp and 'Open Glider Network' in pp);l1.screenshot(path=W+'/live2.png')
+    LM['t']=am(47.41,8.72,'HB-TST',1600,1,90,185.2,0,8,'4B0001','a1');l1.wait_for_function("document.querySelector('.leaflet-live-pane').innerText.includes('5200 ft')",timeout=15000);ok('Live: Position läuft nach, nichts doppelt',l1.locator('.lv').filter(has_text='HB-TST').count()==1)
+    LM['t']=None;l1.wait_for_function("document.querySelector('#lvchip').textContent.includes('keine Verbindung')",timeout=60000);ok('Live: Ausfall wird gemeldet',True)
+    l1.click('#lvchip');ok('Live: Erklärung','nie zum Ausweichen' in l1.inner_text('#sect'));l1.screenshot(path=W+'/live3.png');l1.click('#close');l1.click('#lvb');k0=LM['n'];l1.wait_for_timeout(1500);ok('Live: aus heisst aus',l1.locator('.lv').count()==0 and not l1.is_visible('#lvchip') and LM['n']==k0 and 'Glider' not in l1.inner_text('.leaflet-control-attribution'));lx.close()
     # Bericht mit und ohne swisstopo: Seite 2 ist die Landeskarte, sonst ein Hinweis
     PN=bytes.fromhex('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360f8cfc0000003010100c9fe92ef0000000049454e44ae426082');pt=lambda n:g.evaluate("async n=>{const doc=await pdfjsLib.getDocument({data:await window.__pdf.arrayBuffer()}).promise,p=await doc.getPage(n);return doc.numPages+'|'+(await p.getTextContent()).items.map(x=>x.str).join(' ')}",n)
     WU='https://wmts.geo.admin.ch/**';c.route(WU,lambda r:r.abort());g.click('#pdf');g.wait_for_selector('#view:not([hidden]) canvas',timeout=40000);p2=pt(2);ok('PDF ohne swisstopo sagt es',"Sie braucht Internet" in p2 and 'Höhenprofil' in p2);g.click('#vc');c.unroute(WU)
@@ -209,7 +225,7 @@ try:
     g.set_viewport_size({'width':402,'height':874});g.reload();g.wait_for_selector('#start',timeout=20000);ok('offline gestartet',g.is_visible('#start'));g.evaluate("navigator.serviceWorker.dispatchEvent(new Event('controllerchange'))");ok('Hinweis auf neue Version',g.is_visible('#updb'));g.evaluate("document.querySelector('#upd').hidden=true");ok('Handy startet nur mit Karte',not g.is_visible('#side') and g.evaluate("document.querySelector('#map').clientHeight")>780);g.mouse.click(200,600);g.click('[data-k=p], [data-k=f]');idle();ok('Route zu einem Ort ohne Flugplatz','NaN' not in T('#sum') and 'nicht geplant' not in T('#msg'));ok('Karte antippen führt weiter',g.locator('.stop:not(.auto)').count()>=2 or g.is_visible('#secX'))
     go('R') if g.locator('.stop:not(.auto)').count()>=2 else ofn(g,0)
     zu=[]
-    for k in 'HRCAKGQUMTWLSVPNFDIBi':
+    for k in 'HRCAKGQUMTWLSVPNFDIBit':
         g.evaluate(f"document.querySelector('[data-go={k}],[data-tab={k}]').click()");g.wait_for_timeout(60)
         if not g.is_visible('#sec'+k) or g.evaluate("document.querySelector('#sb').scrollWidth-document.querySelector('#sb').clientWidth")>0:zu.append(k)
     ok('alle Seiten am Handy ohne Überbreite '+''.join(zu),not zu);go('R')
